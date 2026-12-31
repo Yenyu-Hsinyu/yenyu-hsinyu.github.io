@@ -3,7 +3,7 @@
 const PHOTOS = {spring:'', summer:'', autumn:'', winter:''};
 // 預覽期間，沒照片的季節先顯示「照片待放」。正式寄出前改成 false。
 const PREVIEW = true;
-// 出席回覆要送去的網址（Google Apps Script）。還沒設定時，表單只是示範。
+// 出席回覆要送去的網址（rsvp/Code.gs 部署後的網址，結尾是 /exec）。沒填之前，表單只是示範，不會送出。
 const RSVP_URL = '';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -79,15 +79,29 @@ function tick() {
 tick();
 
 if (self !== top) $('#ics').hidden = true; // 內嵌預覽不能下載檔案
-const form = $('#form');
-form.addEventListener('change', () => $('#nums').hidden = $('#no').checked);
+const FIELDS = ['name','phone','email','line','rel','lunch','vow','adult','child','chair','veg','card','post','msg'];
+const form = $('#form'), NUM = ['adult','child','chair','veg'];
+const chosen = n => form.querySelector(`[name=${n}]:checked`)?.value || '';
+function sync() {
+  const coming = $('#lunch1').checked || $('#vow1').checked || $('#vow2').checked;
+  $('#nums').hidden = !coming; NUM.forEach(n => $('#' + n).disabled = !coming);
+  $('#postbox').hidden = !($('#card2').checked || $('#card3').checked);
+}
+function answers() {
+  const out = {};
+  for (const k of FIELDS) out[k] = NUM.includes(k) ? ($('#nums').hidden ? 0 : +$('#' + k).value)
+    : k === 'post' && $('#postbox').hidden ? '' : $('#' + k) ? $('#' + k).value.trim() : chosen(k);
+  return out;
+}
+form.addEventListener('change', sync); sync();
 form.addEventListener('submit', async e => {
   e.preventDefault(); const out = $('#done');
   if (!RSVP_URL) { out.textContent = '這是預覽版，表單還沒啟用，剛剛填的內容沒有送出。'; return }
-  const go = $('#yes').checked, btn = form.querySelector('button'); btn.disabled = true; out.textContent = '送出中…';
+  const btn = form.querySelector('button'), data = JSON.stringify(answers()); btn.disabled = true; out.textContent = '送出中…';
   try {
-    const r = await fetch(RSVP_URL, {method:'POST', body:JSON.stringify({name:$('#name').value, phone:$('#phone').value, attend:go, count:go ? +$('#n').value : 0, veg:go ? +$('#v').value : 0, kids:go ? +$('#k').value : 0, message:$('#msg').value})});
-    if (!r.ok) throw 0; form.reset(); $('#nums').hidden = false; out.textContent = '收到了，謝謝您！';
+    const r = await (await fetch(RSVP_URL, {method:'POST', body:data})).json();
+    if (!r.ok) throw 0;
+    form.reset(); sync(); out.textContent = '謝謝您的填寫和祝福 ❤️ 我們 2027.3.20 婚禮見';
   } catch { out.textContent = '沒有送出成功，請檢查網路後再按一次。' } finally { btn.disabled = false }
 });
 }
