@@ -7,7 +7,7 @@ const PREVIEW = true;
 const RSVP_URL = 'https://script.google.com/macros/s/AKfycbxg2XItuIYIqtu1YqMK90nJsqocx4iudAsz5VbcleVgbAfMpYT0MDeIPAVwnEpBa-Mznw/exec';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const body = document.body, story = $('#story'), stage = $('.stage'), cat = $('.cat');
+const body = document.body, story = $('#story'), stage = $('.stage');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 const paw = '<svg viewBox="0 0 40 36" fill="#fff" aria-hidden="true"><ellipse cx="20" cy="25" rx="10" ry="8.5"/><ellipse cx="6" cy="16" rx="4" ry="5.4"/><ellipse cx="15" cy="7.5" rx="4.2" ry="5.8"/><ellipse cx="25.5" cy="7.5" rx="4.2" ry="5.8"/><ellipse cx="34" cy="16" rx="4" ry="5.4"/></svg>';
@@ -16,7 +16,7 @@ $('#sets').innerHTML = Object.entries(names).map(([k,[n,pose]]) => {
   const list = PHOTOS[k].length ? PHOTOS[k].map((f, i) => `<img src="assets/photos/${f}" alt="${n}，婚紗照第 ${i + 1} 張" loading="lazy">`) : PREVIEW ? Array(3).fill(`<div class="ph"><span>${paw}照片待放</span></div>`) : [];
   return list.length ? `<section class="set ${k}" aria-label="${n}"><h3>${n}</h3><div class="strip" tabindex="0">${list.map((h, i) => `<figure>${h}${i ? '' : `<canvas data-pose="${pose}" aria-hidden="true"></canvas>`}</figure>`).join('')}</div></section>` : '';
 }).join('');
-const card = $('.card'); let now = -1, timer;
+const card = $('.card'); let now = -1;
 function draw() {
   const far = Math.max(0, scrollY) / (story.offsetHeight - innerHeight), s = far > .4 ? 1 : 0;
   body.classList.toggle('moved', far > .1);
@@ -36,10 +36,10 @@ function open(fast) {
 }
 $('#open').addEventListener('click', () => open());
 
-cat.addEventListener('click', () => {
-  const m = $('.meow'); m.textContent = now ? '喵！' : '喵～'; m.classList.add('on'); window.Cat?.poke('spring');
+$$('.pet').forEach(b => { let timer; b.addEventListener('click', () => {
+  const m = b.firstElementChild; m.textContent = now ? '喵！' : '喵～'; m.classList.add('on'); window.Cat?.poke(b.dataset.cat);
   clearTimeout(timer); timer = setTimeout(() => m.classList.remove('on'), 1500);
-});
+}) });
 
 draw();
 if (/^#(photos|invite|venue|count|rsvp)$/.test(location.hash)) { open(true); requestAnimationFrame(() => $(location.hash).scrollIntoView({behavior:'instant'})) } else scrollTo(0, 0);

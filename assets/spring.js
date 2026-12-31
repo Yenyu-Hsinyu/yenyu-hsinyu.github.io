@@ -46,9 +46,9 @@ window.Spring = (() => {
   const watch = (x, y, max = 8) => clamp((x - HX) / 48, -max, max) * clamp((HY + 160 - y) / 260, .35, 1);
 
   const ACT = [
-    // 春：蝴蝶飛來停在貓耳朵上
+    // 春：蝴蝶飛來停在 Pamuk 耳朵上
     t => {
-      const c = t % 12, ex = -163, ey = -347; let x, y, sit = 0;
+      const c = t % 12, ex = -164, ey = -346; let x, y, sit = 0;
       if (c < 5) { const e = ease(c / 5); x = -half * .7 + (ex + half * .7) * e + Math.sin(c * 2.6) * 95 * (1 - e); y = -900 + (ey + 900) * e + Math.sin(c * 4.3) * 60 * (1 - e) }
       else if (c < 8) { x = ex; y = ey; sit = 1 }
       else { const e = (c - 8) / 4; x = ex + e * half * 1.5 + Math.sin(c * 3) * 60 * e; y = ey - e * 900 + Math.sin(c * 5) * 50 * e }
@@ -56,7 +56,7 @@ window.Spring = (() => {
       g.save(); g.translate(X(x), Y(y)); g.rotate(sit ? -.25 : Math.sin(t * 3) * .35);
       for (const s of [-1, 1]) { g.save(); g.scale(s * open, 1); g.fillStyle = '#fff6d8'; g.strokeStyle = '#e8a52c'; g.lineWidth = 2.4 * k; g.beginPath(); g.ellipse(z * .75, -z * .5, z * .85, z * .62, -.6, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#f6bf45'; g.beginPath(); g.ellipse(z * .55, z * .45, z * .55, z * .42, .6, 0, 7); g.fill(); g.stroke(); g.restore() }
       g.fillStyle = '#4c302b'; g.beginPath(); g.ellipse(0, 0, 3 * k, z * .72, 0, 0, 7); g.fill(); g.restore();
-      if (sit && c > 7.2) once('tickle', Math.floor(t / 12), () => window.Cat?.ear('spring'));
+      if (sit && c > 7.2) once('tickle', Math.floor(t / 12), () => window.Cat?.ear('pamuk'));
       return sit ? -2 : watch(x, y);
     },
     // 喜帖卡：花瓣灑開，愛心飄上來
@@ -71,7 +71,7 @@ window.Spring = (() => {
     const want = [30, 20][season], n = parts.filter(p => p.s === season && p.kind === 'leaf').length;
     if (n < want && Math.random() < dt * 12) leaf();
     parts = parts.filter(p => drawPart(p, dt, now));
-    const deg = ACT[season](t); window.Cat?.look('spring', deg); g.globalAlpha = 1;
+    const deg = ACT[season](t); window.Cat?.look('spring', deg); window.Cat?.look('pamuk', season ? -deg : deg); g.globalAlpha = 1;
     raf = requestAnimationFrame(frame);
   }
   const wake = () => { if (on && !raf) raf = requestAnimationFrame(frame) };

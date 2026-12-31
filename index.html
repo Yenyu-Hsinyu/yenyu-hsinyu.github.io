@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Yenyu &amp; Hsinyu 的喜帖</title>
-<meta name="claude:search" content="A digital wedding invitation in Traditional Chinese. A tap opens green window shutters onto a spring view of the Tamsui river, with the couple's orange cat Aslan on the sill, followed by four sets of wedding photos, the date, venue, countdown and an RSVP form.">
+<meta name="claude:search" content="A digital wedding invitation in Traditional Chinese. A tap opens green window shutters onto a spring view of the Tamsui river, with the couple's cats Aslan and Pamuk on the sill, followed by four sets of wedding photos, the date, venue, countdown and an RSVP form.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="2027 年 3 月 20 日，淡水嘉廬。誠摯邀請您來見證我們的婚禮。">
 <meta name="theme-color" content="#f4f6f1">
-<link rel="preload" href="assets/fonts/iansui.woff2?v=9" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=9">
+<link rel="preload" href="assets/fonts/iansui.woff2?v=10" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css?v=10">
 </head>
 <body class="closed">
 
@@ -27,8 +27,10 @@
         <div class="win"><b class="sh l"></b><b class="sh r"></b></div>
       </div>
       <div class="cats">
-        <button class="cat" type="button" aria-label="摸摸 Aslan"><canvas data-pose="spring"></canvas></button>
-        <span class="meow" aria-hidden="true">喵</span>
+        <div class="cat"><canvas data-pose="pamuk"></canvas></div>
+        <div class="cat"><canvas data-pose="spring"></canvas></div>
+        <button class="pet l" type="button" data-cat="pamuk" aria-label="摸摸 Pamuk"><span class="meow" aria-hidden="true">喵</span></button>
+        <button class="pet r" type="button" data-cat="spring" aria-label="摸摸 Aslan"><span class="meow" aria-hidden="true">喵</span></button>
       </div>
     </div>
 
@@ -72,6 +74,7 @@
   </section>
 
   <section class="venue" id="venue">
+    <canvas data-pose="drape" role="img" aria-label="趴著的 Pamuk"></canvas>
     <div class="in">
       <h2>淡水嘉廬</h2>
       <div><p>251新北市淡水區油車里中正路382號<br>02-2181-9999 分機 3500</p><p class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=251%E6%96%B0%E5%8C%97%E5%B8%82%E6%B7%A1%E6%B0%B4%E5%8D%80%E6%B2%B9%E8%BB%8A%E9%87%8C%E4%B8%AD%E6%AD%A3%E8%B7%AF382%E8%99%9F">用 Google 地圖開啟</a><a class="btn" href="tel:+886221819999,,3500" aria-label="打電話到淡水嘉廬，自動撥分機 3500">打電話</a></p></div>
@@ -132,10 +135,10 @@
     </div>
   </section>
 
-  <footer><p>三月二十日，淡水見</p><p class="n">Yenyu &amp; Hsinyu</p></footer>
+  <footer><canvas data-pose="pair" role="img" aria-label="Aslan 和 Pamuk 並肩看風景的背影"></canvas><p>三月二十日，淡水見</p><p class="n">Yenyu &amp; Hsinyu</p></footer>
 </main>
-<script src="assets/spring.js?v=9"></script>
-<script src="assets/app.js?v=9"></script>
-<script src="assets/cat.js?v=9"></script>
+<script src="assets/spring.js?v=10"></script>
+<script src="assets/app.js?v=10"></script>
+<script src="assets/cat.js?v=10"></script>
 </body>
 </html>

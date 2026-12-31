@@ -1,5 +1,5 @@
-@font-face{font-family:Iansui;src:url(fonts/iansui.woff2?v=9) format("woff2");font-display:swap}
-@font-face{font-family:Huninn;src:url(fonts/huninn.woff2?v=9) format("woff2");font-display:swap}
+@font-face{font-family:Iansui;src:url(fonts/iansui.woff2?v=10) format("woff2");font-display:swap}
+@font-face{font-family:Huninn;src:url(fonts/huninn.woff2?v=10) format("woff2");font-display:swap}
 :root{--wall:#f4f6f1;--ink:#14493c;--green:#1f7a63;--deep:#14493c;--orange:#ea8f35;--hand:Iansui,"Klee One","BiauKai","DFKai-SB",serif;
  --ar:.428571;--feet:15.714%;--cats:62.2%;--wl:14.44%;--wt:45.24%;--ww:71.12%;--wh:39.05%;--hx:67%;--hy:40.6%;--hw:37%;--tl:20%;--tt:9.524%;--tw:90%;--tp:86.3%;--bt:69.4%;--bw:13.8%;--cw:36%}
 *{box-sizing:border-box;min-width:0}
@@ -31,7 +31,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .cat canvas{position:absolute;left:-16.07%;top:-4.545%;width:132.14%;height:154.55%;pointer-events:none}
 .cats.hop{animation:hop .5s ease-in-out 3}
 @keyframes hop{0%,100%{translate:0 0;scale:1 1}12%{scale:1.03 .95}50%{translate:0 -7%;scale:.98 1.03}}
-.meow{position:absolute;left:20%;top:-13%;font:26px/1 var(--hand);background:#fff;color:var(--ink);padding:9px 12px;border-radius:18px 18px 18px 3px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.pet{position:absolute;top:0;height:125%;width:52%}.pet.l{left:-3%}.pet.r{right:-3%;top:26%;height:100%}
+.meow{position:absolute;left:34%;top:-15%;font:26px/1 var(--hand);background:#fff;color:var(--ink);padding:9px 12px;border-radius:18px 18px 18px 3px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
 .meow.on{opacity:1;transform:none}
 
 .card{position:absolute;left:var(--hx);top:max(var(--hy),calc(100% - 100svh + 70px));transform-origin:50% 0;z-index:4}
@@ -93,7 +94,8 @@ main h2{font-size:clamp(34px,9vw,52px)}
 .btn{display:inline-grid;place-items:center;min-height:50px;padding:0 22px;border:2px solid var(--green);border-radius:4px;color:var(--ink);text-decoration:none}
 .btn:hover{background:#fff}.btn.solid{background:var(--green);color:#fff;font-size:19px}.btn.solid:hover{background:var(--deep)}
 .btn[hidden]{display:none}
-.venue{background:var(--green);color:#fff}.venue h2{font-size:clamp(50px,15vw,96px);line-height:1.15}.venue p{margin-top:12px}.venue .btn{border-color:#fff;color:#fff}.venue .btn:hover{background:#fff;color:var(--ink)}
+.invite .in{padding-bottom:calc(var(--d)*.42 + 28px)}.venue{background:var(--green);color:#fff;position:relative}:root{--d:min(58vw,330px)}
+/* Pamuk 趴在色塊上緣，尾巴垂下來（畫布 640x640，趴的線在 285） */.venue canvas{position:absolute;right:max(6px,calc(50vw - 520px));top:calc(var(--d)*-.4453);width:var(--d);aspect-ratio:1;pointer-events:none}.venue h2{font-size:clamp(50px,15vw,96px);line-height:1.15}.venue p{margin-top:12px}.venue .btn{border-color:#fff;color:#fff}.venue .btn:hover{background:#fff;color:var(--ink)}
 .venue :focus-visible{outline-color:#fff}
 .count{background:#8fd0dc;position:relative;overflow:hidden}
 .count .in{padding-bottom:225px;text-align:center;font:24px/1.3 var(--hand)}
@@ -112,6 +114,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}.two{grid-template:re
 form label,legend{line-height:1.6}
 .done:empty{display:none}.done{background:#fff;border:2px solid var(--orange);border-radius:4px;padding:12px 16px}
 .soon{background:#e4ece4}.soon .in{display:grid;gap:20px;align-items:center}.soon img{width:min(300px,78%);height:auto}.soon img{filter:drop-shadow(0 7px 7px #3a4a3a40)}.soon p{margin-top:8px}
+footer canvas{display:block;width:min(88vw,400px);aspect-ratio:700/480;margin:calc(min(88vw,400px)*-.4857 - 64px) auto 18px;pointer-events:none}.soon .in{padding-bottom:calc(min(88vw,400px)*.4857 + 34px)}
 footer{background:var(--deep);color:#fff;text-align:center;padding:64px 24px max(72px,env(safe-area-inset-bottom));font:30px/1.4 var(--hand)}footer .n{font-size:20px;margin-top:10px}
 
 @media(min-aspect-ratio:1/1){
@@ -127,7 +130,8 @@ footer{background:var(--deep);color:#fff;text-align:center;padding:64px 24px max
  .date .big{font-size:clamp(108px,17vw,190px)}
  .rsvp .in{grid-template-columns:2fr 3fr}.nums{grid-template-columns:1fr 1fr}.nums label{align-content:end}
  .soon .in{grid-template-columns:340px 1fr;gap:56px}.soon img{width:100%}
- .venue .in{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:end}
+ .venue .btns{flex-wrap:nowrap}
 }
+@media(min-width:1000px){.venue .in{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:end}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}html{scroll-behavior:auto}#fx{display:none}}
 .opt i{white-space:nowrap}

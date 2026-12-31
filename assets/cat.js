@@ -1,13 +1,16 @@
-// 橘貓 Aslan（另一隻白灰色 Pamuk 還沒有照片）：雲端照片去背後的真實照片（assets/cat/）。這裡只把照片輕輕推一點點：呼吸、歪頭、抖耳朵、搖尾巴、晃腳，不改長相。
+// 橘貓 Aslan 和銀灰色的 Pamuk：雲端照片去背後的真實照片（assets/cat/）。這裡只把照片輕輕推一點點：呼吸、歪頭、抖耳朵、搖尾巴、晃腳，不改長相。
 // 做法：WebGL 一張貼圖，在照片上放幾個「把手」（橢圓範圍），範圍內的毛跟著轉一點，邊緣自然收回去。
 // 手機不支援 WebGL 或開啟「減少動態」時，直接顯示去背照片。
-// 用法：<canvas data-pose="spring">，寬高比 740:680，窗台線（坐的位置）在上緣往下 460/680。
+// 用法：<canvas data-pose="spring">，預設寬高比 740:680，坐的那條線在上緣往下 460/680；有寫 box 的姿勢用自己的 [寬, 高, 坐的線]。
 window.Cat = (() => {
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const VW = 740, VH = 680, FEET = 460;
+  const BOX = [740, 680, 460];
   // src：去背照片；w：圖片寬（單位）；size：留邊後圖片像素；sill：坐的那條線離圖頂多少（以圖寬為 1）
   const P = {
-    spring: {src:'assets/cat/spring.webp', w:484, size:[882,1080], sill:.805},             // 雙手掛在窗台
+    spring: {src:'assets/cat/spring.webp', w:362, size:[882,1080], sill:.805, dx:122},      // Aslan 雙手掛在窗台
+    pamuk:  {src:'assets/cat/pamuk.webp', w:440, size:[1080,996], sill:.812, dx:-78},      // Pamuk 坐在旁邊
+    drape:  {src:'assets/cat/drape.webp', w:620, size:[1080,1075], sill:.446, box:[640,640,285]},   // Pamuk 趴著，尾巴垂下來
+    pair:   {src:'assets/cat/pair.webp', w:680, size:[980,657], sill:.4883, box:[700,480,340]},  // 兩隻並肩的背影
     summer: {src:'assets/cat/summer.webp', w:691, size:[1080,646], sill:.4432, dx:-6},     // 側躺
     autumn: {src:'assets/cat/autumn.webp', w:508, size:[1080,882], sill:.7685},            // 睡在紙箱裡
     winter: {src:'assets/cat/winter.webp', w:436, size:[980,896], sill:.8443},             // 農民揣打瞌睡
@@ -26,6 +29,22 @@ window.Cat = (() => {
       H('spring', [.45,.24], [.52,.44], [.46,.44], look),
       H('spring', [.27,.86], [.24,.34], [.30,.60], paw), H('spring', [.67,.86], [.24,.34], [.66,.60], pk < 1.5 ? 0 : Math.sin(t * 1.1 + 2) * .022),
       H('spring', [.48,.50], [.62,.42], [.48,.66], 0, .017 * br)] },
+    pamuk() { const br = Math.sin(t * 1.75 + 1), k = pulse(t - flick, 2.5, .55), pk = t - poke; return [
+      H('pamuk', [.32,.05], [.075,.09], [.36,.13], flicks % 2 ? 0 : k * .3), H('pamuk', [.645,.05], [.075,.09], [.61,.13], flicks % 2 ? k * .3 : 0),
+      H('pamuk', [.48,.24], [.29,.29], [.48,.46], look * .85),
+      H('pamuk', [.49,.86], [.10,.17], [.49,.70], pk < 1.5 ? pulse(pk, 3, 1.5) * .2 : 0),
+      H('pamuk', [.88,.76], [.22,.16], [.72,.80], Math.sin(t * 1.3) * .07 + Math.sin(t * .6) * .04),
+      H('pamuk', [.42,.56], [.46,.40], [.42,.93], 0, .015 * br)] },
+    drape() { const br = Math.sin(t * 1.6), k = pulse(t - flick, 2.5, .55); return [
+      H('drape', [.07,.06], [.07,.09], [.10,.12], flicks % 2 ? k * .3 : 0), H('drape', [.31,.05], [.07,.09], [.28,.12], flicks % 2 ? 0 : k * .3),
+      H('drape', [.18,.17], [.23,.22], [.22,.34], Math.sin(t * .7) * .035),
+      H('drape', [.78,.82], [.34,.42], [.90,.46], Math.sin(t * 1.3) * .06 + Math.sin(t * .55) * .04), H('drape', [.57,.66], [.13,.15], [.70,.57], Math.sin(t * 1.1 + 1) * .05),
+      H('drape', [.58,.30], [.42,.30], [.58,.50], 0, .02 * br)] },
+    pair() { const k = pulse(t - flick, 2.5, .55), n = Math.max(0, Math.sin(t * .55)) ** 3; return [ // 尾巴慢慢搖，偶爾把頭靠在一起
+      H('pair', [.345,.03], [.05,.06], [.35,.09], flicks % 2 ? k * .3 : 0), H('pair', [.555,.06], [.05,.06], [.57,.12], flicks % 2 ? 0 : k * .3),
+      H('pair', [.35,.16], [.17,.17], [.35,.34], n * .09), H('pair', [.62,.15], [.17,.17], [.64,.34], n * -.09),
+      H('pair', [.10,.74], [.20,.15], [.30,.80], Math.sin(t * 1.2) * .07), H('pair', [.78,.90], [.19,.17], [.88,.68], Math.sin(t * 1.05 + 2) * .07),
+      H('pair', [.35,.52], [.25,.24], [.35,.80], 0, .02 * Math.sin(t * 1.7)), H('pair', [.72,.48], [.25,.24], [.72,.76], 0, .02 * Math.sin(t * 1.5 + 2))] },
     summer() { const br = Math.sin(t * 1.7), k = pulse(t - flick, 2.5, .55), sw = Math.sin(t * 1.5) * .11 + Math.sin(t * .67) * .06, pk = t - poke; return [
       H('summer', [.805,.05], [.055,.07], [.82,.13], flicks % 2 ? k * .35 : 0), H('summer', [.98,.12], [.055,.07], [.95,.16], flicks % 2 ? 0 : k * .35),
       H('summer', [.88,.20], [.17,.20], [.84,.36], look * .8),
@@ -46,8 +65,8 @@ window.Cat = (() => {
 
   const VS = '#version 300 es\nin vec2 q;out vec2 v;void main(){v=q;gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,0,1);}';
   const FS = `#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform sampler2D T;uniform vec4 B;uniform vec2 S;uniform float asp,al;uniform vec3 tint;uniform vec4 A[8],M[8];uniform vec2 D[8];
-void main(){vec2 u=v*vec2(${VW}.,${VH}.);u.y=${FEET}.+(u.y-${FEET}.)/S.y;u.x=${VW / 2}.+(u.x-${VW / 2}.)/S.x;vec2 p=(u-B.xy)/B.z;
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D T;uniform vec4 B;uniform vec3 V;uniform vec2 S;uniform float asp,al;uniform vec3 tint;uniform vec4 A[8],M[8];uniform vec2 D[8];
+void main(){vec2 u=v*V.xy;u.y=V.z+(u.y-V.z)/S.y;u.x=V.x*.5+(u.x-V.x*.5)/S.x;vec2 p=(u-B.xy)/B.z;
 for(int i=7;i>=0;i--){vec2 e=(p-A[i].xy)/A[i].zw;float w=max(0.,1.-dot(e,e));w=w*w*(3.-2.*w);if(w>0.){vec2 r=p-M[i].xy;float a=-M[i].z*w,c=cos(a),s=sin(a);p=M[i].xy+vec2(c*r.x-s*r.y,s*r.x+c*r.y)/vec2(1.+M[i].w*w*.35,1.+M[i].w*w)-D[i]*w;}}
 if(p.x<0.||p.y<0.||p.x>1.||p.y>asp){o=vec4(0);return;}vec4 k=texture(T,vec2(p.x,p.y/asp),-.6);o=vec4(k.rgb*tint,k.a)*al;}`;
   // 每隻貓自己一個 WebGL 畫布，快捲到時才建立
@@ -56,7 +75,7 @@ if(p.x<0.||p.y<0.||p.x>1.||p.y>asp){o=vec4(0);return;}vec4 k=texture(T,vec2(p.x,
     const pr = gl.createProgram();
     for (const [n, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const o = gl.createShader(n); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(pr, o) }
     gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-    gl.useProgram(pr); k.L = {}; for (const n of ['B','S','asp','al','tint','A','M','D']) k.L[n] = gl.getUniformLocation(pr, n); const L = k.L;
+    gl.useProgram(pr); k.L = {}; for (const n of ['B','V','S','asp','al','tint','A','M','D']) k.L[n] = gl.getUniformLocation(pr, n); const L = k.L;
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0,0,1,0,0,1,1,1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'q'), 2, gl.FLOAT, false, 0, 0);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.uniform2f(L.S, 1, 1); gl.uniform1f(L.al, 1); gl.uniform3f(L.tint, 1, 1, 1); gl.clearColor(0, 0, 0, 0);
     try { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, k.im) } catch { return }
@@ -66,7 +85,7 @@ if(p.x<0.||p.y<0.||p.x>1.||p.y>asp){o=vec4(0);return;}vec4 k=texture(T,vec2(p.x,
   function size(k) { const d = Math.min(devicePixelRatio || 1, 2.5), w = Math.round(k.cv.offsetWidth * d), h = Math.round(k.cv.offsetHeight * d); if (k.cv.width !== w || k.cv.height !== h) { k.cv.width = w; k.cv.height = h } }
   function still(k) { // 不會動的版本
     let c = k.cv.getContext('2d'); if (!c) { const n = k.cv.cloneNode(); k.cv.replaceWith(n); k.cv = n; c = n.getContext('2d') }
-    const p = P[k.id]; k.cv.width = 0; size(k); const z = k.cv.width / VW, h = p.w * p.size[1] / p.size[0]; c.drawImage(k.im, (VW / 2 + (p.dx || 0) - p.w / 2) * z, (FEET - p.sill * p.w) * z, p.w * z, h * z);
+    const p = P[k.id], [VW, , FEET] = p.box || BOX; k.cv.width = 0; size(k); const z = k.cv.width / VW, h = p.w * p.size[1] / p.size[0]; c.drawImage(k.im, (VW / 2 + (p.dx || 0) - p.w / 2) * z, (FEET - p.sill * p.w) * z, p.w * z, h * z);
   }
   function load(k) {
     if (k.im) return; const im = k.im = new Image(); im.src = P[k.id].src;
@@ -76,9 +95,9 @@ if(p.x<0.||p.y<0.||p.x>1.||p.y>asp){o=vec4(0);return;}vec4 k=texture(T,vec2(p.x,
     k.t += dt; k.look += (k.aim - k.look) * Math.min(1, dt * 7); if (k.t - k.flick > 4.2 + (k.flicks * 37 % 30) / 10) { k.flick = k.t; k.flicks++ }
     ({t, look, poke, flick, flicks} = k); size(k); const {width:w, height:h} = k.cv; if (!w) return;
     const {gl, L} = k; gl.viewport(0, 0, w, h);
-    const p = P[k.id], hs = MOVE[k.id](), a = new Float32Array(32), m = new Float32Array(32), d = new Float32Array(16);
+    const p = P[k.id], [VW, VH, FEET] = p.box || BOX, hs = MOVE[k.id](), a = new Float32Array(32), m = new Float32Array(32), d = new Float32Array(16);
     hs.forEach((h, n) => { a.set(h.slice(0, 4), n * 4); m.set(h.slice(4, 8), n * 4); d.set(h.slice(8, 10), n * 2) }); for (let n = hs.length; n < 8; n++) a.set([-9, -9, .1, .1], n * 4);
-    gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform4f(L.B, VW / 2 + (p.dx || 0) - p.w / 2, FEET - p.sill * p.w, p.w, 0); gl.uniform1f(L.asp, p.size[1] / p.size[0]);
+    gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform3f(L.V, VW, VH, FEET); gl.uniform4f(L.B, VW / 2 + (p.dx || 0) - p.w / 2, FEET - p.sill * p.w, p.w, 0); gl.uniform1f(L.asp, p.size[1] / p.size[0]);
     gl.uniform4fv(L.A, a); gl.uniform4fv(L.M, m); gl.uniform2fv(L.D, d); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
   function frame(ms) {
