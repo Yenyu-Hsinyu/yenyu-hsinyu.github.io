@@ -8,8 +8,8 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="2027 年 3 月 20 日，淡水嘉廬。誠摯邀請您來見證我們的婚禮。">
 <meta name="theme-color" content="#f4f6f1">
-<link rel="preload" href="assets/fonts/iansui.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=2">
+<link rel="preload" href="assets/fonts/iansui.woff2?v=3" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css?v=3">
 </head>
 <body class="closed">
 
@@ -74,14 +74,14 @@
         <li><time datetime="2027-03-20T11:00+08:00">11:00</time><span>證婚</span></li>
         <li><time datetime="2027-03-20T12:00+08:00">12:00</time><span>午宴開始</span></li>
       </ul>
-      <p class="btns"><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Yenyu%20%26%20Hsinyu%20%E7%9A%84%E5%A9%9A%E7%A6%AE&amp;dates=20270320T030000Z/20270320T060000Z&amp;details=11%3A00%20%E8%AD%89%E5%A9%9A%0A12%3A00%20%E5%8D%88%E5%AE%B4%E9%96%8B%E5%A7%8B&amp;location=%E6%B7%A1%E6%B0%B4%E5%98%89%E5%BB%AC">加入 Google 日曆</a><a class="btn" id="ics" href="wedding.ics">加入 Apple 行事曆</a></p>
+      <p class="btns"><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Yenyu%20%26%20Hsinyu%20%E7%9A%84%E5%A9%9A%E7%A6%AE&amp;dates=20270320T030000Z/20270320T060000Z&amp;details=11%3A00%20%E8%AD%89%E5%A9%9A%0A12%3A00%20%E5%8D%88%E5%AE%B4%E9%96%8B%E5%A7%8B&amp;location=%E6%B7%A1%E6%B0%B4%E5%98%89%E5%BB%AC%20251%E6%96%B0%E5%8C%97%E5%B8%82%E6%B7%A1%E6%B0%B4%E5%8D%80%E6%B2%B9%E8%BB%8A%E9%87%8C%E4%B8%AD%E6%AD%A3%E8%B7%AF382%E8%99%9F">加入 Google 日曆</a><a class="btn" id="ics" href="wedding.ics">加入 Apple 行事曆</a></p>
     </div>
   </section>
 
   <section class="venue" id="venue">
     <div class="in">
       <h2>淡水嘉廬</h2>
-      <p>地址、地圖和交通方式確認後，會放在這裡。</p>
+      <div><p>251新北市淡水區油車里中正路382號</p><p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=251%E6%96%B0%E5%8C%97%E5%B8%82%E6%B7%A1%E6%B0%B4%E5%8D%80%E6%B2%B9%E8%BB%8A%E9%87%8C%E4%B8%AD%E6%AD%A3%E8%B7%AF382%E8%99%9F">用 Google 地圖開啟</a></p></div>
     </div>
   </section>
 
@@ -92,19 +92,45 @@
 
   <section class="rsvp" id="rsvp">
     <div class="in">
-      <div><h2>您會來嗎？</h2><p>麻煩留個資料，方便我們安排座位。</p></div>
+      <div><h2>您會來嗎？</h2><p>如果當天已經有其他計畫，也歡迎直接填選無法出席，方便我們統計，萬分感謝。</p></div>
       <form id="form">
-        <label for="name">姓名<input id="name" name="name" autocomplete="name" required></label>
-        <label for="phone">聯絡電話<input id="phone" name="phone" type="tel" autocomplete="tel" required></label>
-        <fieldset><legend>是否出席</legend>
-          <label class="opt"><input type="radio" id="yes" name="go" value="yes" required checked><span>會出席</span></label>
-          <label class="opt"><input type="radio" id="no" name="go" value="no"><span>無法出席</span></label></fieldset>
-        <div class="nums" id="nums">
-          <label for="n">出席人數（含自己）<input id="n" type="number" inputmode="numeric" min="1" max="10" value="1"></label>
-          <label for="v">其中幾位吃素<input id="v" type="number" inputmode="numeric" min="0" max="10" value="0"></label>
-          <label for="k">兒童座椅<input id="k" type="number" inputmode="numeric" min="0" max="5" value="0"></label>
+        <label for="name">您的大名<input id="name" autocomplete="name" required></label>
+        <label for="phone">您的聯絡電話<input id="phone" type="tel" autocomplete="tel" required></label>
+        <label for="email">您的 Email<input id="email" type="email" autocomplete="email" required></label>
+        <label for="line">您的 Line<input id="line" autocomplete="off" required></label>
+        <fieldset class="two"><legend>您和新人的關係是？</legend>
+            <label class="opt"><input type="radio" id="rel1" name="rel" value="新郎國小朋友" required><span>新郎國小朋友</span></label>
+            <label class="opt"><input type="radio" id="rel2" name="rel" value="新郎國中朋友" required><span>新郎國中朋友</span></label>
+            <label class="opt"><input type="radio" id="rel3" name="rel" value="新郎高中朋友" required><span>新郎高中朋友</span></label>
+            <label class="opt"><input type="radio" id="rel4" name="rel" value="新郎大學朋友" required><span>新郎大學朋友</span></label>
+            <label class="opt"><input type="radio" id="rel5" name="rel" value="新郎其他朋友" required><span>新郎其他朋友</span></label>
+            <label class="opt"><input type="radio" id="rel6" name="rel" value="新郎同事" required><span>新郎同事</span></label>
+            <label class="opt"><input type="radio" id="rel7" name="rel" value="新娘國小朋友" required><span>新娘國小朋友</span></label>
+            <label class="opt"><input type="radio" id="rel8" name="rel" value="新娘國中朋友" required><span>新娘國中朋友</span></label>
+            <label class="opt"><input type="radio" id="rel9" name="rel" value="新娘高中朋友" required><span>新娘高中朋友</span></label>
+            <label class="opt"><input type="radio" id="rel10" name="rel" value="新娘大學朋友" required><span>新娘大學朋友</span></label>
+            <label class="opt"><input type="radio" id="rel11" name="rel" value="新娘其他朋友" required><span>新娘其他朋友</span></label>
+            <label class="opt"><input type="radio" id="rel12" name="rel" value="新娘同事" required><span>新娘同事</span></label></fieldset>
+        <fieldset class="one"><legend>是否會來參加婚禮午宴呢？</legend>
+            <label class="opt"><input type="radio" id="lunch1" name="lunch" value="我要參加! 一起見證幸福時刻" required><span>我要參加! 一起見證幸福時刻</span></label>
+            <label class="opt"><input type="radio" id="lunch2" name="lunch" value="我當天無法出席，可是我想要吃喜餅沾沾喜氣" required><span>我當天無法出席，可是我想要吃喜餅沾沾喜氣</span></label>
+            <label class="opt"><input type="radio" id="lunch3" name="lunch" value="好傷心我無法出席，獻上真誠的祝福" required><span>好傷心我無法出席，獻上真誠的祝福</span></label></fieldset>
+        <fieldset class="one"><legend>是否有意願參加證婚儀式觀禮呢？</legend>
+            <label class="opt"><input type="radio" id="vow1" name="vow" value="我要參加～看新人念誓詞逼哭彼此( ´▽` )ﾉ" required><span>我要參加～看新人念誓詞逼哭彼此<i>( ´▽` )ﾉ</i></span></label>
+            <label class="opt"><input type="radio" id="vow2" name="vow" value="我無法出席證婚，但是午宴會來吃炸湯圓" required><span>我無法出席證婚，但是午宴會來吃炸湯圓</span></label>
+            <label class="opt"><input type="radio" id="vow3" name="vow" value="當日都無法出席" required><span>當日都無法出席</span></label></fieldset>
+        <div class="nums" id="nums" hidden>
+          <label for="adult">出席的「成人」人數<input id="adult" type="number" inputmode="numeric" min="0" max="20" value="1" required></label>
+          <label for="child">出席的「兒童」人數，沒有兒童請寫 0<input id="child" type="number" inputmode="numeric" min="0" max="20" value="0" required></label>
+          <label for="chair">是否需要兒童座椅？需要幾張呢？不需要請寫 0<input id="chair" type="number" inputmode="numeric" min="0" max="20" value="0" required></label>
+          <label for="veg">是否準備素食？需要幾份呢？不需要請寫 0<input id="veg" type="number" inputmode="numeric" min="0" max="20" value="0" required></label>
         </div>
-        <label for="msg">想跟新人說的話（選填）<textarea id="msg" rows="3"></textarea></label>
+        <fieldset class="one"><legend>喜帖想要哪一種呢？</legend>
+            <label class="opt"><input type="radio" id="card1" name="card" value="環保愛地球的電子喜帖" required><span>環保愛地球的電子喜帖</span></label>
+            <label class="opt"><input type="radio" id="card2" name="card" value="我喜歡收到實體喜帖" required><span>我喜歡收到實體喜帖</span></label>
+            <label class="opt"><input type="radio" id="card3" name="card" value="我都要 (但其實你有留對email的話，我都會寄給你的)" required><span>我都要 (但其實你有留對email的話，我都會寄給你的)</span></label></fieldset>
+        <label for="post" id="postbox" hidden>需要實體喜帖的請提供你的收件資料（收件人/地址/電話）<textarea id="post" rows="3"></textarea></label>
+        <label for="msg">有什麼想對我們說的話或祝福呢～不知道說什麼也歡迎留言新娘好美新郎好帥😍✨<textarea id="msg" rows="4"></textarea></label>
         <button class="btn solid" type="submit">送出回覆</button>
         <p class="done" id="done" role="status"></p>
       </form>
@@ -114,12 +140,12 @@
   <section class="soon">
     <div class="in">
       <img src="assets/img/nap.webp" alt="睡著的橘貓" loading="lazy" width="420" height="220">
-      <div><h2>這些還在準備</h2><p>穿著建議、停車資訊和座位查詢，好了就會出現在這裡。</p></div>
+      <div><h2>這些還在準備</h2><p>穿著建議、交通與停車和座位查詢，好了就會出現在這裡。</p></div>
     </div>
   </section>
 
   <footer><p>三月二十日，淡水見</p><p class="n">Yenyu &amp; Hsinyu</p></footer>
 </main>
-<script src="assets/app.js?v=2"></script>
+<script src="assets/app.js?v=3"></script>
 </body>
 </html>

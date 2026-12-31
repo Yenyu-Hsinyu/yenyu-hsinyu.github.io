@@ -1,5 +1,5 @@
-@font-face{font-family:Iansui;src:url(fonts/iansui.woff2?v=2) format("woff2");font-display:swap}
-@font-face{font-family:Huninn;src:url(fonts/huninn.woff2?v=2) format("woff2");font-display:swap}
+@font-face{font-family:Iansui;src:url(fonts/iansui.woff2?v=3) format("woff2");font-display:swap}
+@font-face{font-family:Huninn;src:url(fonts/huninn.woff2?v=3) format("woff2");font-display:swap}
 :root{--wall:#f4f6f1;--ink:#14493c;--green:#1f7a63;--deep:#14493c;--orange:#ea8f35;--hand:Iansui,"Klee One","BiauKai","DFKai-SB",serif;
  --ar:.428571;--feet:15.714%;--cats:62.2%;--wl:14.44%;--wt:45.24%;--ww:71.12%;--wh:39.05%;--hx:67%;--hy:40.6%;--hw:37%;--ct:57.6%}
 *{box-sizing:border-box;min-width:0}
@@ -105,7 +105,7 @@ main h2{font-size:clamp(34px,9vw,52px)}
 .btn{display:inline-grid;place-items:center;min-height:50px;padding:0 22px;border:2px solid var(--green);border-radius:4px;color:var(--ink);text-decoration:none}
 .btn:hover{background:#fff}.btn.solid{background:var(--green);color:#fff;font-size:19px}.btn.solid:hover{background:var(--deep)}
 .btn[hidden]{display:none}
-.venue{background:var(--green);color:#fff}.venue h2{font-size:clamp(50px,15vw,96px);line-height:1.15}.venue p{margin-top:12px}
+.venue{background:var(--green);color:#fff}.venue h2{font-size:clamp(50px,15vw,96px);line-height:1.15}.venue p{margin-top:12px}.venue .btn{border-color:#fff;color:#fff}.venue .btn:hover{background:#fff;color:var(--ink)}
 .venue :focus-visible{outline-color:#fff}
 .count{background:#8fd0dc;position:relative;overflow:hidden}
 .count .in{padding-bottom:clamp(170px,30vw,230px);text-align:center;font:24px/1.3 var(--hand)}
@@ -118,10 +118,11 @@ main h2{font-size:clamp(34px,9vw,52px)}
 form{display:grid;gap:20px}form label,legend{display:grid;gap:6px;font-size:16px;padding:0}
 input,textarea{font:17px/1.5 Huninn,"PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#fff;border:2px solid #9dbcb1;border-radius:4px;padding:11px 12px;width:100%;margin:0}
 input:focus,textarea:focus{outline:0;border-color:var(--green)}
-fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}legend{margin-bottom:6px}
-.opt{position:relative}.opt input{position:absolute;opacity:0;inset:0;height:100%}.opt span{border:2px solid #9dbcb1;border-radius:4px;background:#fff;text-align:center;padding:11px;font-size:17px;line-height:1.5}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}.two{grid-template:repeat(6,auto)/1fr 1fr;grid-auto-flow:column}.two legend{grid-column:1/-1}legend{margin-bottom:6px}
+.opt{position:relative}.opt input{position:absolute;opacity:0;inset:0;height:100%}.opt span{border:2px solid #9dbcb1;border-radius:4px;background:#fff;text-align:center;padding:11px 14px;font-size:17px;line-height:1.5}.one .opt span{text-align:left}
 .opt input:checked+span{background:var(--orange);border-color:var(--orange);color:#2c1503}.opt input:focus-visible+span{outline:3px solid var(--green);outline-offset:2px}
-.nums{display:grid;gap:20px}.nums[hidden]{display:none}
+.nums{display:grid;gap:20px}.nums[hidden],label[hidden]{display:none!important}
+form label,legend{line-height:1.6}
 .done:empty{display:none}.done{background:#fff;border:2px solid var(--orange);border-radius:4px;padding:12px 16px}
 .soon{background:#e4ece4}.soon .in{display:grid;gap:20px;align-items:center}.soon img{width:min(300px,78%);height:auto}.soon p{margin-top:8px}
 footer{background:var(--deep);color:#fff;text-align:center;padding:64px 24px max(72px,env(safe-area-inset-bottom));font:30px/1.4 var(--hand)}footer .n{font-size:20px;margin-top:10px}
@@ -139,8 +140,9 @@ footer{background:var(--deep);color:#fff;text-align:center;padding:64px 24px max
 @media(min-width:760px){
  .invite .in{grid-template-columns:1fr 1fr;column-gap:64px;align-items:center}.btns{grid-column:2}.times{grid-column:2;grid-row:2}.date{grid-column:1;grid-row:2/4}.say{grid-column:1/-1}
  .date .big{font-size:clamp(108px,17vw,190px)}
- .rsvp .in{grid-template-columns:2fr 3fr}.nums{grid-template-columns:repeat(3,1fr)}.nums label{align-content:end}
+ .rsvp .in{grid-template-columns:2fr 3fr}.nums{grid-template-columns:1fr 1fr}.nums label{align-content:end}
  .soon .in{grid-template-columns:340px 1fr;gap:56px}.soon img{width:100%}
  .venue .in{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:end}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}html{scroll-behavior:auto}.fall{display:none}}
+.opt i{white-space:nowrap}
