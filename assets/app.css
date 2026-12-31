@@ -1,5 +1,5 @@
-@font-face{font-family:Iansui;src:url(fonts/iansui.woff2?v=8) format("woff2");font-display:swap}
-@font-face{font-family:Huninn;src:url(fonts/huninn.woff2?v=8) format("woff2");font-display:swap}
+@font-face{font-family:Iansui;src:url(fonts/iansui.woff2?v=9) format("woff2");font-display:swap}
+@font-face{font-family:Huninn;src:url(fonts/huninn.woff2?v=9) format("woff2");font-display:swap}
 :root{--wall:#f4f6f1;--ink:#14493c;--green:#1f7a63;--deep:#14493c;--orange:#ea8f35;--hand:Iansui,"Klee One","BiauKai","DFKai-SB",serif;
  --ar:.428571;--feet:15.714%;--cats:62.2%;--wl:14.44%;--wt:45.24%;--ww:71.12%;--wh:39.05%;--hx:67%;--hy:40.6%;--hw:37%;--tl:20%;--tt:9.524%;--tw:90%;--tp:86.3%;--bt:69.4%;--bw:13.8%;--cw:36%}
 *{box-sizing:border-box;min-width:0}
@@ -11,8 +11,8 @@ h1,h2{font-family:var(--hand);font-weight:400;line-height:1.3}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
 
-/* 四季：同一個窗景，捲動換季 */
-.story{height:560vh;height:560svh;position:relative}
+/* 春天的窗景 */
+.story{height:210vh;height:210svh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--wall)}
 .world{position:absolute;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:900/2100;width:max(100vw,calc(100svh*var(--ar)))}
 .scene,.bg img,.facade,.facade img{position:absolute;inset:0;width:100%;height:100%}
@@ -20,55 +20,29 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 /* 會動的圖層：樹、雲、船、燈 */
 .tree{position:absolute;left:var(--tl);top:var(--tt);width:var(--tw);transform-origin:var(--tp) 100%;animation:tree 4.6s ease-in-out infinite alternate}.tree img{width:100%;height:auto}
 @keyframes tree{0%{transform:rotate(-.55deg)}45%{transform:rotate(.25deg) skewX(.3deg)}100%{transform:rotate(.75deg) skewX(-.35deg)}}
-.l0 img{animation:glow 1.9s ease-in-out infinite alternate}.l1 img{animation:glow 1.9s ease-in-out -1.9s infinite alternate}
-@keyframes glow{from{opacity:.12}to{opacity:1}}
 .sail,.sky{position:absolute;left:0;width:100%;pointer-events:none}
 .sail{top:var(--bt);animation:sail 46s linear -17s infinite}.sail img{position:absolute;width:var(--bw);animation:bob 2.6s ease-in-out infinite alternate;transform-origin:50% 90%}
 @keyframes sail{from{transform:translateX(-16%)}to{transform:translateX(104%)}}@keyframes bob{from{transform:translateY(0) rotate(-2.5deg)}to{transform:translateY(7%) rotate(2.5deg)}}
 .sky{top:0;height:100%}.cl{position:absolute;left:0;width:var(--cw);animation:cloud 58s linear infinite}.c1{top:30%;animation-delay:-19s}.c2{top:40%;width:calc(var(--cw)*.7);animation-duration:80s;animation-delay:-55s}
 @keyframes cloud{from{transform:translateX(-110%)}to{transform:translateX(calc(100vw + 10%))}}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
-.scene+.scene{visibility:hidden}
 .cats{position:absolute;left:50%;bottom:var(--feet);width:var(--cats);aspect-ratio:560/440;transform:translate(-50%,1.2%);z-index:5}
 .cat{position:absolute;inset:0;width:100%;height:100%}
-/* 去背照片（assets/cat.js 會排位置）；WebGL 準備好後換成會動的畫布 */
-.pose{position:absolute;height:auto;max-width:none;visibility:hidden}.pose.on{visibility:visible}.cat.gl .pose{visibility:hidden}.s3 .pose{filter:brightness(.86)}
-#cat{position:absolute;left:-16.07%;top:-4.545%;width:132.14%;height:154.55%;pointer-events:none}
-.s4 .cats.hop{animation:hop .5s ease-in-out 3}
+.cat canvas{position:absolute;left:-16.07%;top:-4.545%;width:132.14%;height:154.55%;pointer-events:none}
+.cats.hop{animation:hop .5s ease-in-out 3}
 @keyframes hop{0%,100%{translate:0 0;scale:1 1}12%{scale:1.03 .95}50%{translate:0 -7%;scale:.98 1.03}}
 .meow{position:absolute;left:20%;top:-13%;font:26px/1 var(--hand);background:#fff;color:var(--ink);padding:9px 12px;border-radius:18px 18px 18px 3px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
 .meow.on{opacity:1;transform:none}
 
-/* 樹枝上的照片 */
-.hang,.card{position:absolute;left:var(--hx);top:max(var(--hy),calc(100% - 100svh + 70px));transform-origin:50% 0;z-index:4}
-.hang{width:var(--hw);margin-left:calc(var(--hw)/-2);animation:swing 5s ease-in-out infinite alternate}
+.card{position:absolute;left:var(--hx);top:max(var(--hy),calc(100% - 100svh + 70px));transform-origin:50% 0;z-index:4}
 @keyframes swing{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
-.pic{position:absolute;inset:0 0 auto;padding-top:22%;opacity:0;transform:translateY(-8px);transition:.45s;visibility:hidden}
-.pic.on{opacity:1;transform:none;visibility:visible}
-.pic::before,.card::before{content:"";position:absolute;left:50%;top:0;width:2px;background:#6b4a45;height:22%}
-.pic::before{height:18%}
-.pic figure{margin:0;background:#fff;padding:5% 5% 16%;box-shadow:0 6px 14px #1018}
-.pic .ph{aspect-ratio:4/5;display:grid;place-items:center;background:var(--p);color:#fff;text-align:center;font-size:14px;line-height:1.5}
-.pic .ph svg{width:38%;display:block;margin:0 auto 4px}
-.pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .card{left:50%;width:min(74vw,340px);margin-left:calc(min(74vw,340px)/-2);background:#fff;color:var(--ink);text-align:center;padding:18px 12px 20px;margin-top:34px;box-shadow:0 8px 20px #0a3a3040;opacity:0;visibility:hidden;transition:.45s;transform:translateY(-10px)}
 .card::before{left:78%;top:-60px;height:60px}
 .card.on{opacity:1;visibility:visible;transform:none}
 .card h2{font-size:clamp(27px,7.6vw,34px);white-space:nowrap}.card i{font-size:.6em;margin:0 .3em}.card .d{font:22px/1.3 var(--hand)}
 
-.cap{position:absolute;left:max(18px,calc(50vw - 560px));top:78px;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--hand);opacity:0;visibility:hidden;transform:translateY(12px);transition:.45s;color:#14493c;z-index:3}
-.cap.on{opacity:1;visibility:visible;transform:none}
-.cap b{font-weight:400;font-size:clamp(76px,21vw,136px);line-height:1}
-.cap span{writing-mode:vertical-rl;font-size:clamp(21px,5.6vw,30px);line-height:1.2;letter-spacing:.12em;padding-top:10px}
-.cap b{display:block}.cap span i{display:inline-block;opacity:0}
-.cap.on b{animation:pop .7s cubic-bezier(.2,1.5,.4,1) both}.cap.on i{animation:drop .5s ease-out both;animation-delay:.35s}.cap.on i:nth-child(2){animation-delay:.47s}.cap.on i:nth-child(3){animation-delay:.59s}.cap.on i:nth-child(4){animation-delay:.71s}
-@keyframes pop{from{transform:scale(.5) rotate(-14deg);opacity:0}}@keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-.s1 .cap{color:#062c45}.s2 .cap{color:#4a1710}.s3 .cap{color:#fff}
-.year{position:absolute;top:12px;left:0;right:0;display:flex;justify-content:center;gap:2px;z-index:7;font-family:var(--hand);font-size:21px}
-.year a{color:var(--ink);text-decoration:none;min-width:44px;height:44px;display:grid;place-items:center;border-radius:22px}
-.s1 .year a{color:#062c45}.s3 .year a{color:#fff}.s2 .year a{color:#4a1710}
-.stage .year a.on{background:#fff;color:var(--ink)}
-.stage .year .info{background:var(--deep);color:#fff;padding:0 16px;margin-left:8px;font-size:18px}
+.year{position:absolute;top:12px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:7;font-family:var(--hand);font-size:19px}
+.year a{color:var(--ink);text-decoration:none;min-height:44px;display:grid;place-items:center;border-radius:22px;padding:0 14px;background:#ffffffd9}
 .hint{position:absolute;bottom:max(8px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:15px;color:#26443c;z-index:6;transition:.4s}
 .moved .hint{opacity:0}
 
@@ -88,9 +62,22 @@ body:not(.closed) .sh.l{transform:rotateY(-112deg)}body:not(.closed) .sh.r{trans
 body:not(.closed) .facade{transform:scale(2.6);opacity:0;visibility:hidden}
 body:not(.closed) .cover{opacity:0;visibility:hidden}
 body:not(.closed) .open{pointer-events:none;visibility:hidden;transition:visibility 0s .3s}body:not(.closed) .open span{opacity:0}
-.closed .year,.closed .hint,.closed .cap,.closed .hang{opacity:0;visibility:hidden}
-.year,.cap,.hang{transition:opacity .6s .0s,transform .45s}
-.opening .year,.opening .cap,.opening .hang,.opening .hint{transition-delay:1.9s}
+.closed .year,.closed .hint{opacity:0;visibility:hidden}
+.year{transition:opacity .6s .0s,transform .45s}
+.opening .year,.opening .hint{transition-delay:1.9s}
+
+/* 四組婚紗照 */
+.photos .top{padding-bottom:28px}.photos .top p{margin-top:6px}
+.set{position:relative;background:var(--c);color:var(--t)}
+.set.spring{--c:#f7c4cf;--t:#5a1830;--p:#e58aa2}.set.summer{--c:#7fd0dd;--t:#062c45;--p:#1c7f86}.set.autumn{--c:#f2b55a;--t:#4a1710;--p:#b0522c}.set.winter{--c:#2b3d78;--t:#fff;--p:#6472ad}
+.set{--l:max(24px,calc(50vw - 520px + 5vw));--f:min(74vw,320px)}.set h3{position:absolute;left:calc(var(--l) + var(--f) - 6px);top:calc(var(--f)*.68 + 8px - clamp(62px,17vw,96px));margin:0;font:400 clamp(62px,17vw,96px)/1 var(--hand)}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:calc(var(--f)*.68 + 24px) var(--l) 44px;scroll-padding-left:var(--l);scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.strip:focus-visible{outline-offset:-6px}
+.strip figure{position:relative;flex:none;width:var(--f);margin:0;scroll-snap-align:start;background:#fff;padding:10px;box-shadow:0 6px 16px #1018302e}
+.strip img,.strip .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.strip .ph{display:grid;place-items:center;background:var(--p);color:#fff;text-align:center;font-size:15px;line-height:1.5}.strip .ph svg{width:52px;display:block;margin:0 auto 4px}
+/* Aslan 坐在第一張照片上緣（畫布 740x680，坐的線在 460） */
+.strip canvas{position:absolute;left:0;bottom:100%;width:100%;aspect-ratio:740/680;margin-bottom:calc(var(--f)*-.2973);pointer-events:none}
 
 /* 婚禮資訊 */
 .in{max-width:1040px;margin:auto;padding:clamp(56px,9vw,104px) max(24px,5vw)}
@@ -134,7 +121,6 @@ footer{background:var(--deep);color:#fff;text-align:center;padding:64px 24px max
  .cover{height:calc(100svh - max(100vw,100svh*var(--ar))/var(--ar)*(1 - .33))}
  .cover h1{font-size:clamp(34px,min(5vw,9svh),76px)}
  .open span{bottom:calc(max(100vw,100svh*var(--ar))/var(--ar)*.52)}
- .cap{left:max(28px,8vw);top:16svh}.cap b{font-size:min(13vw,26svh)}.cap span{font-size:28px}
 }
 @media(min-width:760px){
  .invite .in{grid-template-columns:1fr 1fr;column-gap:64px;align-items:center}.invite .btns{grid-column:2}.times{grid-column:2;grid-row:2}.date{grid-column:1;grid-row:2/4}.say{grid-column:1/-1}
@@ -143,5 +129,5 @@ footer{background:var(--deep);color:#fff;text-align:center;padding:64px 24px max
  .soon .in{grid-template-columns:340px 1fr;gap:56px}.soon img{width:100%}
  .venue .in{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:end}
 }
-@media(prefers-reduced-motion:reduce){.cap span i{opacity:1}*,*::before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}html{scroll-behavior:auto}#fx{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}html{scroll-behavior:auto}#fx{display:none}}
 .opt i{white-space:nowrap}

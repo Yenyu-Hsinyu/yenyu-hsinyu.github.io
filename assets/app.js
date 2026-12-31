@@ -1,7 +1,7 @@
 {
-// 四季照片：填檔名就會掛上樹枝，例如 'assets/photos/spring.jpg'。沒有照片的季節會自動不掛。
-const PHOTOS = {spring:'', summer:'', autumn:'', winter:''};
-// 預覽期間，沒照片的季節先顯示「照片待放」。正式寄出前改成 false。
+// 四組婚紗照：把照片放進 assets/photos/，在這裡依序填檔名，例如 spring:['spring-1.jpg','spring-2.jpg']。張數不限，第一張上面會坐著 Aslan。
+const PHOTOS = {spring:[], summer:[], autumn:[], winter:[]};
+// 預覽期間，沒照片的那組先顯示「照片待放」。正式寄出前改成 false，沒照片的那組就不會出現。
 const PREVIEW = true;
 // 出席回覆要送去的網址（rsvp/Code.gs 部署後的網址，結尾是 /exec）。沒填之前，表單只是示範，不會送出。
 const RSVP_URL = 'https://script.google.com/macros/s/AKfycbxg2XItuIYIqtu1YqMK90nJsqocx4iudAsz5VbcleVgbAfMpYT0MDeIPAVwnEpBa-Mznw/exec';
@@ -11,28 +11,17 @@ const body = document.body, story = $('#story'), stage = $('.stage'), cat = $('.
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 const paw = '<svg viewBox="0 0 40 36" fill="#fff" aria-hidden="true"><ellipse cx="20" cy="25" rx="10" ry="8.5"/><ellipse cx="6" cy="16" rx="4" ry="5.4"/><ellipse cx="15" cy="7.5" rx="4.2" ry="5.8"/><ellipse cx="25.5" cy="7.5" rx="4.2" ry="5.8"/><ellipse cx="34" cy="16" rx="4" ry="5.4"/></svg>';
-const names = {spring:['春','#e58aa2'], summer:['夏','#1c7f86'], autumn:['秋','#b0522c'], winter:['冬','#4b5a92']};
-$('#hang').innerHTML = Object.entries(names).map(([k,[n,c]], i) => PHOTOS[k] || PREVIEW ?
-  `<div class="pic" data-cap="${i}"><figure>${PHOTOS[k] ? `<img src="${PHOTOS[k]}" alt="${n}天的婚紗照">` : `<div class="ph" style="--p:${c}"><span>${paw}照片待放</span></div>`}</figure></div>` : '').join('');
-const scenes = $$('.scene'), caps = $$('[data-cap]'), links = $$('[data-go]');
-const step = () => (story.offsetHeight - innerHeight) / 4.3;
-let now = -1, timer;
+const names = {spring:['春','side'], summer:['夏','summer'], autumn:['秋','autumn'], winter:['冬','winter']};
+$('#sets').innerHTML = Object.entries(names).map(([k,[n,pose]]) => {
+  const list = PHOTOS[k].length ? PHOTOS[k].map((f, i) => `<img src="assets/photos/${f}" alt="${n}，婚紗照第 ${i + 1} 張" loading="lazy">`) : PREVIEW ? Array(3).fill(`<div class="ph"><span>${paw}照片待放</span></div>`) : [];
+  return list.length ? `<section class="set ${k}" aria-label="${n}"><h3>${n}</h3><div class="strip" tabindex="0">${list.map((h, i) => `<figure>${h}${i ? '' : `<canvas data-pose="${pose}" aria-hidden="true"></canvas>`}</figure>`).join('')}</div></section>` : '';
+}).join('');
+const card = $('.card'); let now = -1, timer;
 function draw() {
-  const p = Math.max(0, scrollY) / step(); let s = 0;
-  for (let i = 1; i < 5; i++) {
-    const t = Math.min(1, Math.max(0, (p - i + .45) / .45));
-    scenes[i].style.visibility = t > 0 && !(i < 4 && p > i + 1) ? 'visible' : 'hidden';
-    scenes[i].style.clipPath = t < 1 ? `circle(${(calm ? (t > .5 ? 1 : 0) : t*t) * 125}% at 50% 78%)` : 'none';
-    if (t > .55) s = i;
-  }
-  scenes[0].style.visibility = p >= 1 ? 'hidden' : '';
-  body.classList.toggle('moved', p > .12);
+  const far = Math.max(0, scrollY) / (story.offsetHeight - innerHeight), s = far > .4 ? 1 : 0;
+  body.classList.toggle('moved', far > .1);
   if (s === now) return; now = s;
-  window.Cat?.go(s); window.Seasons?.go(s);
-  $('.cats').classList.toggle('hop', s === 4);
-  for (let i = 0; i < 5; i++) stage.classList.toggle('s' + i, i === s);
-  caps.forEach(c => c.classList.toggle('on', +c.dataset.cap === s));
-  links.forEach(a => a.classList.toggle('on', +a.dataset.go === s));
+  window.Spring?.go(s); $('.cats').classList.toggle('hop', s === 1); card.classList.toggle('on', s === 1);
 }
 let queued = 0;
 const ask = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; draw() }) };
@@ -42,19 +31,18 @@ history.scrollRestoration = 'manual';
 function open(fast) {
   if (!body.classList.contains('closed')) return;
   body.classList.add('opening'); body.classList.remove('closed');
-  if (!calm) setTimeout(() => window.Seasons?.start(), fast ? 0 : 1300);
+  if (!calm) setTimeout(() => window.Spring?.start(), fast ? 0 : 1300);
   setTimeout(() => body.classList.remove('opening'), 2800);
 }
 $('#open').addEventListener('click', () => open());
-links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({top: a.dataset.go * step(), behavior: calm ? 'auto' : 'smooth'}) }));
 
 cat.addEventListener('click', () => {
-  const m = $('.meow'); m.textContent = ['喵～','喵？','呼嚕…','zzZ','喵！'][Math.max(0, now)]; m.classList.add('on'); window.Cat?.poke();
+  const m = $('.meow'); m.textContent = now ? '喵！' : '喵～'; m.classList.add('on'); window.Cat?.poke('spring');
   clearTimeout(timer); timer = setTimeout(() => m.classList.remove('on'), 1500);
 });
 
 draw();
-if (/^#(invite|venue|count|rsvp)$/.test(location.hash)) { open(true); requestAnimationFrame(() => $(location.hash).scrollIntoView({behavior:'instant'})) } else scrollTo(0, 0);
+if (/^#(photos|invite|venue|count|rsvp)$/.test(location.hash)) { open(true); requestAnimationFrame(() => $(location.hash).scrollIntoView({behavior:'instant'})) } else scrollTo(0, 0);
 
 // 倒數到證婚開始（台灣時間）
 const goal = Date.parse('2027-03-20T11:00:00+08:00');

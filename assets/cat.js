@@ -1,43 +1,48 @@
 // 橘貓 Aslan（另一隻白灰色 Pamuk 還沒有照片）：雲端照片去背後的真實照片（assets/cat/）。這裡只把照片輕輕推一點點：呼吸、歪頭、抖耳朵、搖尾巴、晃腳，不改長相。
 // 做法：WebGL 一張貼圖，在照片上放幾個「把手」（橢圓範圍），範圍內的毛跟著轉一點，邊緣自然收回去。
-// 手機不支援或開啟「減少動態」時，直接顯示去背照片。
+// 手機不支援 WebGL 或開啟「減少動態」時，直接顯示去背照片。
+// 用法：<canvas data-pose="spring">，寬高比 740:680，窗台線（坐的位置）在上緣往下 460/680。
 window.Cat = (() => {
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const cv = document.querySelector('#cat'), btn = document.querySelector('.cat'), imgs = [...document.querySelectorAll('.pose')];
-  const VW = 740, VH = 680, FEET = 460;           // 畫布範圍（單位同插畫，FEET 是窗台線）
-  // w：圖片寬（單位）；size：留邊後圖片像素；sill：窗台線離圖頂多少（以圖寬為 1）
-  const P = [
-    {w:484, size:[882,1080], sill:.805},            // 春：雙手掛在窗台
-    {w:691, size:[1080,646], sill:.4432, dx:-6},    // 夏：側躺
-    {w:508, size:[1080,882], sill:.7685},           // 秋：睡在紙箱裡
-    {w:436, size:[980,896], sill:.8443},            // 冬：農民揣打瞌睡
-  ];
-  const poseOf = s => s === 4 ? 0 : s;
-  imgs.forEach((im, i) => { const p = P[i], h = p.w * p.size[1] / p.size[0]; im.style.cssText = `width:${p.w / 5.6}%;left:${50 + ((p.dx || 0) - p.w / 2) / 5.6}%;top:${(440 - p.sill * p.w) / 4.4}%`; p.h = h });
-  let season = 0, shown = 0, want = 0, sw = 0, look = 0, aim = 0, poke = -9, flick = -9, flicks = 0, t = 0, last = 0, raf = 0, gl, U, tex = [], ready = false;
+  const VW = 740, VH = 680, FEET = 460;
+  // src：去背照片；w：圖片寬（單位）；size：留邊後圖片像素；sill：坐的那條線離圖頂多少（以圖寬為 1）
+  const P = {
+    spring: {src:'assets/cat/spring.webp', w:484, size:[882,1080], sill:.805},             // 雙手掛在窗台
+    summer: {src:'assets/cat/summer.webp', w:691, size:[1080,646], sill:.4432, dx:-6},     // 側躺
+    autumn: {src:'assets/cat/autumn.webp', w:508, size:[1080,882], sill:.7685},            // 睡在紙箱裡
+    winter: {src:'assets/cat/winter.webp', w:436, size:[980,896], sill:.8443},             // 農民揣打瞌睡
+    side:   {src:'assets/cat/side.webp', w:700, size:[1080,591], sill:.3209},              // 側睡
+  };
+  let last = 0, raf = 0;
+  let t = 0, look = 0, poke = -9, flick = -9, flicks = 0; // 正在畫的那一隻
+  const cats = [...document.querySelectorAll('canvas[data-pose]')].map((cv, n) => ({cv, id:cv.dataset.pose, t:n * 1.7, look:0, aim:0, poke:-9, flick:n * 1.3, flicks:n, on:false, gl:null}));
 
   // 把手：在圖片裡的位置用 0~1 寫（不含留邊），c 中心、r 半徑、p 轉軸
   const H = (i, c, r, p, a = 0, s = 0, tx = 0, ty = 0) => { const [w, h] = P[i].size, x = v => (40 + v * (w - 80)) / w, y = v => (40 + v * (h - 80)) / w; return [x(c[0]), y(c[1]), r[0], r[1], x(p[0]), y(p[1]), a, s, tx, ty] };
   const pulse = (x, n, d) => x < 0 || x > d ? 0 : Math.sin(x / d * Math.PI) * Math.sin(x / d * n * Math.PI * 2);
-  const MOVE = [
-    () => { const br = Math.sin(t * 1.9), k = pulse(t - flick, 2.5, .55), pk = t - poke, paw = pk < 1.5 ? pulse(pk, 3, 1.5) * .16 : Math.sin(t * 1.1) * .022; return [
-      H(0, [.16,.07], [.13,.12], [.22,.14], flicks % 2 ? k * .3 : 0), H(0, [.68,.05], [.13,.12], [.60,.13], flicks % 2 ? 0 : k * .3),
-      H(0, [.45,.24], [.52,.44], [.46,.44], look),
-      H(0, [.27,.86], [.24,.34], [.30,.60], paw), H(0, [.67,.86], [.24,.34], [.66,.60], pk < 1.5 ? 0 : Math.sin(t * 1.1 + 2) * .022),
-      H(0, [.48,.50], [.62,.42], [.48,.66], 0, .017 * br)] },
-    () => { const br = Math.sin(t * 1.7), k = pulse(t - flick, 2.5, .55), sw = Math.sin(t * 1.5) * .11 + Math.sin(t * .67) * .06, pk = t - poke; return [
-      H(1, [.805,.05], [.055,.07], [.82,.13], flicks % 2 ? k * .35 : 0), H(1, [.98,.12], [.055,.07], [.95,.16], flicks % 2 ? 0 : k * .35),
-      H(1, [.88,.20], [.17,.20], [.84,.36], look * .8),
-      H(1, [.06,.66], [.20,.34], [.22,.30], sw), H(1, [.835,.88], [.13,.20], [.80,.64], pk < 1.5 ? pulse(pk, 3, 1.5) * .2 : Math.sin(t * 1.3) * .04),
-      H(1, [.20,.18], [.09,.12], [.24,.28], Math.sin(t * .9) * .05), H(1, [.47,.45], [.33,.30], [.47,.72], 0, .022 * br)] },
-    () => { const br = Math.sin(t * 1.45), k = pulse(t - flick, 3, .6); return [
-      H(2, [.64,.04], [.07,.09], [.66,.11], k * .32), H(2, [.94,.09], [.07,.09], [.91,.14], pulse(t - flick - .12, 3, .6) * .32),
-      H(2, [.78,.17], [.20,.22], [.80,.36], look * .4), H(2, [.32,.22], [.34,.215], [.32,.46], 0, .035 * br)] },
-    () => { const br = Math.sin(t * 1.3), k = pulse(t - flick, 2.5, .55), c = t % 7, nod = c < 4.6 ? c / 4.6 : c < 5 ? 1 - (c - 4.6) / .4 * 1.15 : c < 5.5 ? -.15 * (1 - (c - 5) / .5) : 0; return [ // 打瞌睡：頭慢慢沉下去，再抬回來
-      H(3, [.10,.18], [.12,.15], [.17,.32], k * .28),
-      H(3, [.48,.58], [.44,.42], [.48,.9], look * .3, 0, 0, nod * nod * Math.sign(nod) * .022),
-      H(3, [.5,.42], [.62,.62], [.5,.97], 0, .017 * br)] },
-  ];
+  const MOVE = {
+    spring() { const br = Math.sin(t * 1.9), k = pulse(t - flick, 2.5, .55), pk = t - poke, paw = pk < 1.5 ? pulse(pk, 3, 1.5) * .16 : Math.sin(t * 1.1) * .022; return [
+      H('spring', [.16,.07], [.13,.12], [.22,.14], flicks % 2 ? k * .3 : 0), H('spring', [.68,.05], [.13,.12], [.60,.13], flicks % 2 ? 0 : k * .3),
+      H('spring', [.45,.24], [.52,.44], [.46,.44], look),
+      H('spring', [.27,.86], [.24,.34], [.30,.60], paw), H('spring', [.67,.86], [.24,.34], [.66,.60], pk < 1.5 ? 0 : Math.sin(t * 1.1 + 2) * .022),
+      H('spring', [.48,.50], [.62,.42], [.48,.66], 0, .017 * br)] },
+    summer() { const br = Math.sin(t * 1.7), k = pulse(t - flick, 2.5, .55), sw = Math.sin(t * 1.5) * .11 + Math.sin(t * .67) * .06, pk = t - poke; return [
+      H('summer', [.805,.05], [.055,.07], [.82,.13], flicks % 2 ? k * .35 : 0), H('summer', [.98,.12], [.055,.07], [.95,.16], flicks % 2 ? 0 : k * .35),
+      H('summer', [.88,.20], [.17,.20], [.84,.36], look * .8),
+      H('summer', [.06,.66], [.20,.34], [.22,.30], sw), H('summer', [.835,.88], [.13,.20], [.80,.64], pk < 1.5 ? pulse(pk, 3, 1.5) * .2 : Math.sin(t * 1.3) * .04),
+      H('summer', [.20,.18], [.09,.12], [.24,.28], Math.sin(t * .9) * .05), H('summer', [.47,.45], [.33,.30], [.47,.72], 0, .022 * br)] },
+    autumn() { const br = Math.sin(t * 1.45), k = pulse(t - flick, 3, .6); return [
+      H('autumn', [.64,.04], [.07,.09], [.66,.11], k * .32), H('autumn', [.94,.09], [.07,.09], [.91,.14], pulse(t - flick - .12, 3, .6) * .32),
+      H('autumn', [.78,.17], [.20,.22], [.80,.36], look * .4), H('autumn', [.32,.22], [.34,.215], [.32,.46], 0, .035 * br)] },
+    winter() { const br = Math.sin(t * 1.3), k = pulse(t - flick, 2.5, .55), c = t % 7, nod = c < 4.6 ? c / 4.6 : c < 5 ? 1 - (c - 4.6) / .4 * 1.15 : c < 5.5 ? -.15 * (1 - (c - 5) / .5) : 0; return [ // 打瞌睡：頭慢慢沉下去，再抬回來
+      H('winter', [.10,.18], [.12,.15], [.17,.32], k * .28),
+      H('winter', [.48,.58], [.44,.42], [.48,.9], look * .3, 0, 0, nod * nod * Math.sign(nod) * .022),
+      H('winter', [.5,.42], [.62,.62], [.5,.97], 0, .017 * br)] },
+    side() { const br = Math.sin(t * 1.5), k = pulse(t - flick, 2.5, .55), pk = t - poke; return [
+      H('side', [.98,.57], [.05,.07], [.95,.58], k * .4),
+      H('side', [.72,.90], [.13,.20], [.72,.62], pk < 1.5 ? pulse(pk, 3, 1.5) * .22 : pulse(t % 6.5 - 3, 3, 1.1) * .08), // 睡夢中手抽動一下
+      H('side', [.10,.28], [.17,.26], [.24,.30], Math.sin(t * 1.1) * .05), H('side', [.45,.32], [.36,.26], [.45,.58], 0, .025 * br)] },
+  };
 
   const VS = '#version 300 es\nin vec2 q;out vec2 v;void main(){v=q;gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,0,1);}';
   const FS = `#version 300 es
@@ -45,45 +50,47 @@ precision highp float;in vec2 v;out vec4 o;uniform sampler2D T;uniform vec4 B;un
 void main(){vec2 u=v*vec2(${VW}.,${VH}.);u.y=${FEET}.+(u.y-${FEET}.)/S.y;u.x=${VW / 2}.+(u.x-${VW / 2}.)/S.x;vec2 p=(u-B.xy)/B.z;
 for(int i=7;i>=0;i--){vec2 e=(p-A[i].xy)/A[i].zw;float w=max(0.,1.-dot(e,e));w=w*w*(3.-2.*w);if(w>0.){vec2 r=p-M[i].xy;float a=-M[i].z*w,c=cos(a),s=sin(a);p=M[i].xy+vec2(c*r.x-s*r.y,s*r.x+c*r.y)/vec2(1.+M[i].w*w*.35,1.+M[i].w*w)-D[i]*w;}}
 if(p.x<0.||p.y<0.||p.x>1.||p.y>asp){o=vec4(0);return;}vec4 k=texture(T,vec2(p.x,p.y/asp),-.6);o=vec4(k.rgb*tint,k.a)*al;}`;
-  function init() {
-    if (calm) return;
-    gl = cv.getContext('webgl2', {premultipliedAlpha:true, alpha:true, antialias:false}); if (!gl) return;
+  // 每隻貓自己一個 WebGL 畫布，快捲到時才建立
+  function start(k) {
+    const gl = !calm && k.cv.getContext('webgl2', {premultipliedAlpha:true, alpha:true, antialias:false}); if (!gl) return;
     const pr = gl.createProgram();
-    for (const [k, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(pr, o) }
-    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl = null; return }
-    gl.useProgram(pr); U = n => gl.getUniformLocation(pr, n); const L = {}; for (const n of ['B','S','asp','al','tint','A','M','D']) L[n] = U(n); U = L;
+    for (const [n, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const o = gl.createShader(n); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(pr, o) }
+    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr); k.L = {}; for (const n of ['B','S','asp','al','tint','A','M','D']) k.L[n] = gl.getUniformLocation(pr, n); const L = k.L;
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0,0,1,0,0,1,1,1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'q'), 2, gl.FLOAT, false, 0, 0);
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-    size(); tex = [];
-    Promise.all(imgs.map((im, i) => im.decode().then(() => {
-      if (!gl) return;
-      const x = tex[i] = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    }))).then(() => { ready = true; btn.classList.add('gl'); wake() }).catch(() => {});
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.uniform2f(L.S, 1, 1); gl.uniform1f(L.al, 1); gl.uniform3f(L.tint, 1, 1, 1); gl.clearColor(0, 0, 0, 0);
+    try { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, k.im) } catch { return }
+    gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    k.cv.addEventListener('webglcontextlost', () => { k.gl = null; still(k) }); k.gl = gl;
   }
-  function size() { const d = Math.min(devicePixelRatio || 1, 2.5); cv.width = Math.round(cv.offsetWidth * d); cv.height = Math.round(cv.offsetHeight * d); gl?.viewport(0, 0, cv.width, cv.height) }
-  function frame(ms) {
-    raf = 0; if (!ready || document.hidden || cv.getBoundingClientRect().bottom < 0) { last = 0; return }
-    const now = ms / 1000, dt = last ? Math.min(.05, now - last) : .016; last = now; t += dt; sw += dt;
-    if (shown !== want && sw > .16) { shown = want; sw = .16 }
-    look += (aim - look) * Math.min(1, dt * 7);
-    if (t - flick > 4.2 + (flicks * 37 % 30) / 10) ear();
-    // 換季：壓扁一下、換姿勢、彈回來
-    let sy = 1, al = 1; if (sw < .16) { sy = 1 - sw * 2; al = 1 - sw / .16 } else if (sw < .85) { const e = sw - .16; sy = 1 - .32 * Math.exp(-e * 7.5) * Math.cos(e * 15); al = Math.min(1, e / .12) }
-    const i = shown, p = P[i], hs = MOVE[i](), a = new Float32Array(32), m = new Float32Array(32), d = new Float32Array(16);
+  function size(k) { const d = Math.min(devicePixelRatio || 1, 2.5), w = Math.round(k.cv.offsetWidth * d), h = Math.round(k.cv.offsetHeight * d); if (k.cv.width !== w || k.cv.height !== h) { k.cv.width = w; k.cv.height = h } }
+  function still(k) { // 不會動的版本
+    let c = k.cv.getContext('2d'); if (!c) { const n = k.cv.cloneNode(); k.cv.replaceWith(n); k.cv = n; c = n.getContext('2d') }
+    const p = P[k.id]; k.cv.width = 0; size(k); const z = k.cv.width / VW, h = p.w * p.size[1] / p.size[0]; c.drawImage(k.im, (VW / 2 + (p.dx || 0) - p.w / 2) * z, (FEET - p.sill * p.w) * z, p.w * z, h * z);
+  }
+  function load(k) {
+    if (k.im) return; const im = k.im = new Image(); im.src = P[k.id].src;
+    im.decode().then(() => { k.ready = true; start(k); if (k.gl) { draw(k, 0); wake() } else still(k) }).catch(() => {});
+  }
+  function draw(k, dt) {
+    k.t += dt; k.look += (k.aim - k.look) * Math.min(1, dt * 7); if (k.t - k.flick > 4.2 + (k.flicks * 37 % 30) / 10) { k.flick = k.t; k.flicks++ }
+    ({t, look, poke, flick, flicks} = k); size(k); const {width:w, height:h} = k.cv; if (!w) return;
+    const {gl, L} = k; gl.viewport(0, 0, w, h);
+    const p = P[k.id], hs = MOVE[k.id](), a = new Float32Array(32), m = new Float32Array(32), d = new Float32Array(16);
     hs.forEach((h, n) => { a.set(h.slice(0, 4), n * 4); m.set(h.slice(4, 8), n * 4); d.set(h.slice(8, 10), n * 2) }); for (let n = hs.length; n < 8; n++) a.set([-9, -9, .1, .1], n * 4);
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.bindTexture(gl.TEXTURE_2D, tex[i]);
-    gl.uniform4f(U.B, VW / 2 + (p.dx || 0) - p.w / 2, FEET - p.sill * p.w, p.w, 0); gl.uniform2f(U.S, 1 + (1 - sy) * .3, sy); gl.uniform1f(U.asp, p.size[1] / p.size[0]); gl.uniform1f(U.al, al);
-    gl.uniform3fv(U.tint, i === 3 ? [.80, .84, .98] : [1, 1, 1]); gl.uniform4fv(U.A, a); gl.uniform4fv(U.M, m); gl.uniform2fv(U.D, d); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    raf = requestAnimationFrame(frame);
+    gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform4f(L.B, VW / 2 + (p.dx || 0) - p.w / 2, FEET - p.sill * p.w, p.w, 0); gl.uniform1f(L.asp, p.size[1] / p.size[0]);
+    gl.uniform4fv(L.A, a); gl.uniform4fv(L.M, m); gl.uniform2fv(L.D, d); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
-  const wake = () => { if (ready && !raf) raf = requestAnimationFrame(frame) };
-  const ear = () => { flick = t; flicks++ };
-  cv.addEventListener('webglcontextlost', () => { ready = false; gl = null; btn.classList.remove('gl') });
-  addEventListener('resize', () => { if (gl) size() }); addEventListener('scroll', wake, {passive:true}); document.addEventListener('visibilitychange', wake);
-  imgs[0].classList.add('on'); init();
+  function frame(ms) {
+    raf = 0; const live = cats.filter(k => k.on && k.gl); if (document.hidden || !live.length) { last = 0; return }
+    const now = ms / 1000, dt = last ? Math.min(.05, now - last) : .016; last = now; for (const k of live) draw(k, dt); raf = requestAnimationFrame(frame);
+  }
+  const wake = () => { if (!raf) raf = requestAnimationFrame(frame) }, find = id => cats.find(k => k.id === id);
+  const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) load(cats.find(k => k.cv === e.target)) }), {rootMargin:'900px 300px'});
+  const seen = new IntersectionObserver(es => { es.forEach(e => { const k = cats.find(k => k.cv === e.target); if (k) k.on = e.isIntersecting }); wake() });
+  cats.forEach(k => { near.observe(k.cv); seen.observe(k.cv); k.cv.closest('figure')?.addEventListener('click', () => { k.poke = k.flick = k.t; k.flicks++ }) });
+  addEventListener('resize', () => cats.forEach(k => { if (k.ready && !k.gl) still(k) })); document.addEventListener('visibilitychange', wake);
   return {
-    go(s) { season = s; const n = poseOf(s); if (n !== want) { want = n; sw = 0; look = aim = 0 } imgs.forEach((im, i) => im.classList.toggle('on', i === n)) },
-    look(deg) { aim = deg * Math.PI / 180 }, ear, poke() { poke = t; ear() },
+    look(id, deg) { find(id).aim = deg * Math.PI / 180 }, ear(id) { const k = find(id); k.flick = k.t; k.flicks++ }, poke(id) { const k = find(id); k.poke = k.flick = k.t; k.flicks++ },
   };
 })();

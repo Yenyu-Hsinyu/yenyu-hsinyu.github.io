@@ -3,27 +3,22 @@
 <head>
 <meta charset="utf-8">
 <title>Yenyu &amp; Hsinyu 的喜帖</title>
-<meta name="claude:search" content="A digital wedding invitation in Traditional Chinese. A tap opens green window shutters, the couple's own long-haired orange cat (animated photo cutouts) rests on the sill, and scrolling carries the same view through spring, summer, autumn and winter to the wedding date, venue, countdown and an RSVP form. Hand-painted illustration style.">
+<meta name="claude:search" content="A digital wedding invitation in Traditional Chinese. A tap opens green window shutters onto a spring view of the Tamsui river, with the couple's orange cat Aslan on the sill, followed by four sets of wedding photos, the date, venue, countdown and an RSVP form.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="2027 年 3 月 20 日，淡水嘉廬。誠摯邀請您來見證我們的婚禮。">
 <meta name="theme-color" content="#f4f6f1">
-<link rel="preload" href="assets/fonts/iansui.woff2?v=8" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=8">
+<link rel="preload" href="assets/fonts/iansui.woff2?v=9" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css?v=9">
 </head>
 <body class="closed">
 
-<section class="story" id="story" aria-label="四季">
+<section class="story" id="story" aria-label="封面">
   <div class="stage">
     <div class="world">
       <div class="scene" data-s="0"><picture class="bg"><source media="(min-aspect-ratio:1/1)" srcset="assets/img/spring-l.webp"><img src="assets/img/spring-p.webp" alt="春天的淡水河與觀音山，岸邊開滿花" fetchpriority="high"></picture><div class="sky"><img class="cl c1" src="assets/img/cloud.webp" alt=""><img class="cl c2" src="assets/img/cloud.webp" alt=""></div><div class="sail"><img src="assets/img/boat.webp" alt=""></div><picture class="tree"><source media="(min-aspect-ratio:1/1)" srcset="assets/img/tree-spring-l.webp"><img src="assets/img/tree-spring-p.webp" alt=""></picture></div>
-      <div class="scene" data-s="1"><picture class="bg"><source media="(min-aspect-ratio:1/1)" srcset="assets/img/summer-l.webp"><img src="assets/img/summer-p.webp" alt="夏天的淡水河，樹葉濃綠" fetchpriority="low"></picture><div class="sky"><img class="cl c1" src="assets/img/cloud.webp" alt=""><img class="cl c2" src="assets/img/cloud.webp" alt=""></div><div class="sail"><img src="assets/img/boat.webp" alt=""></div><picture class="tree"><source media="(min-aspect-ratio:1/1)" srcset="assets/img/tree-summer-l.webp"><img src="assets/img/tree-summer-p.webp" alt=""></picture></div>
-      <div class="scene" data-s="2"><picture class="bg"><source media="(min-aspect-ratio:1/1)" srcset="assets/img/autumn-l.webp"><img src="assets/img/autumn-p.webp" alt="秋天傍晚的淡水河，滿樹紅葉" fetchpriority="low"></picture><div class="sky"><img class="cl c1" src="assets/img/cloud.webp" alt=""><img class="cl c2" src="assets/img/cloud.webp" alt=""></div><div class="sail"><img src="assets/img/boat.webp" alt=""></div><picture class="tree"><source media="(min-aspect-ratio:1/1)" srcset="assets/img/tree-autumn-l.webp"><img src="assets/img/tree-autumn-p.webp" alt=""></picture></div>
-      <div class="scene" data-s="3"><picture class="bg"><source media="(min-aspect-ratio:1/1)" srcset="assets/img/winter-l.webp"><img src="assets/img/winter-p.webp" alt="冬天夜晚的淡水河，對岸亮著燈" fetchpriority="low"></picture><div class="sail"><img src="assets/img/boat-night.webp" alt=""></div><picture class="tree"><source media="(min-aspect-ratio:1/1)" srcset="assets/img/tree-winter-l.webp"><img src="assets/img/tree-winter-p.webp" alt=""></picture><picture class="tree l0"><source media="(min-aspect-ratio:1/1)" srcset="assets/img/light-l0-l.webp"><img src="assets/img/light-l0-p.webp" alt=""></picture><picture class="tree l1"><source media="(min-aspect-ratio:1/1)" srcset="assets/img/light-l1-l.webp"><img src="assets/img/light-l1-p.webp" alt=""></picture></div>
-      <div class="scene" data-s="4"><picture class="bg"><source media="(min-aspect-ratio:1/1)" srcset="assets/img/spring-l.webp"><img src="assets/img/spring-p.webp" alt="又回到春天"></picture><div class="sky"><img class="cl c1" src="assets/img/cloud.webp" alt=""><img class="cl c2" src="assets/img/cloud.webp" alt=""></div><div class="sail"><img src="assets/img/boat.webp" alt=""></div><picture class="tree"><source media="(min-aspect-ratio:1/1)" srcset="assets/img/tree-spring-l.webp"><img src="assets/img/tree-spring-p.webp" alt=""></picture></div>
-      <div class="hang" id="hang"></div>
-      <div class="card" data-cap="4">
-        <p>又到春天，我們結婚</p>
+      <div class="card" data-cap="1">
+        <p>春天，我們結婚</p>
         <h2>Yenyu<i>&amp;</i>Hsinyu</h2>
         <p class="d">2027.3.20（六）</p>
       </div>
@@ -32,21 +27,17 @@
         <div class="win"><b class="sh l"></b><b class="sh r"></b></div>
       </div>
       <div class="cats">
-        <button class="cat" type="button" aria-label="摸摸 Aslan"><img class="pose" src="assets/cat/spring.webp" alt=""><img class="pose" src="assets/cat/summer.webp" alt=""><img class="pose" src="assets/cat/autumn.webp" alt=""><img class="pose" src="assets/cat/winter.webp" alt=""><canvas id="cat"></canvas></button>
+        <button class="cat" type="button" aria-label="摸摸 Aslan"><canvas data-pose="spring"></canvas></button>
         <span class="meow" aria-hidden="true">喵</span>
       </div>
     </div>
 
     <canvas id="fx" aria-hidden="true"></canvas>
-    <div class="cap" data-cap="0"><b>春</b><span><i>花</i><i>開</i><i>了</i></span></div>
-    <div class="cap" data-cap="1"><b>夏</b><span><i>日</i><i>頭</i><i>長</i><i>了</i></span></div>
-    <div class="cap" data-cap="2"><b>秋</b><span><i>風</i><i>涼</i><i>了</i></span></div>
-    <div class="cap" data-cap="3"><b>冬</b><span><i>靠</i><i>近</i><i>一</i><i>點</i></span></div>
 
-    <nav class="year" aria-label="四季選單">
-      <a href="#s0" data-go="0">春</a><a href="#s1" data-go="1">夏</a><a href="#s2" data-go="2">秋</a><a href="#s3" data-go="3">冬</a><a class="info" href="#invite">婚禮資訊</a>
+    <nav class="year" aria-label="選單">
+      <a href="#photos">婚紗照</a><a href="#invite">婚禮資訊</a><a href="#rsvp">出席回覆</a>
     </nav>
-    <p class="hint" aria-hidden="true">往下滑，看四季</p>
+    <p class="hint" aria-hidden="true">往下滑</p>
 
     <div class="cover">
       <h1><span>Yenyu</span><i>&amp;</i><span>Hsinyu</span></h1>
@@ -57,11 +48,16 @@
 </section>
 
 <main id="main">
+  <section class="photos" id="photos" aria-label="婚紗照">
+    <div class="in top"><h2>婚紗照</h2><p>春夏秋冬，四種風格。</p></div>
+    <div id="sets"></div>
+  </section>
+
   <section class="invite" id="invite">
     <div class="in">
       <div class="say">
         <h2>春分前一天，<br>在淡水等您</h2>
-        <p>四季走過一圈，又回到春天。<br>誠摯邀請您，來見證我們的婚禮。</p>
+        <p>誠摯邀請您，來見證我們的婚禮。</p>
       </div>
       <div class="date">
         <p class="big"><time datetime="2027-03-20">3.20</time></p>
@@ -138,8 +134,8 @@
 
   <footer><p>三月二十日，淡水見</p><p class="n">Yenyu &amp; Hsinyu</p></footer>
 </main>
-<script src="assets/cat.js?v=8"></script>
-<script src="assets/seasons.js?v=8"></script>
-<script src="assets/app.js?v=8"></script>
+<script src="assets/spring.js?v=9"></script>
+<script src="assets/app.js?v=9"></script>
+<script src="assets/cat.js?v=9"></script>
 </body>
 </html>
