@@ -2,22 +2,124 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<title>彥佑與歆予的喜帖</title>
+<meta name="claude:search" content="A digital wedding invitation in Traditional Chinese. A tap opens green window shutters, two cats turn to watch the river, and scrolling carries the same view through spring, summer, autumn and winter to the wedding date, venue, countdown and an RSVP form. Hand-painted illustration style.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Yenyu &amp; Hsinyu</title>
-<style>
-  body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
-         text-align: center; background: #fff; color: #333;
-         font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
-  main { padding: 24px; }
-  h1 { margin: 0 0 16px; font-size: clamp(2rem, 9vw, 3.5rem); font-weight: 400; }
-  p { margin: 0; line-height: 1.8; color: #666; }
-</style>
+<meta name="description" content="2027 年 3 月 20 日，淡水嘉廬。誠摯邀請您來見證我們的婚禮。">
+<meta name="theme-color" content="#f4f6f1">
+<link rel="preload" href="assets/fonts/iansui.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css">
 </head>
-<body>
-<main>
-  <h1>Yenyu &amp; Hsinyu</h1>
-  <p>電子喜帖製作中<br>這是測試頁，看到這裡代表網站已成功發布</p>
+<body class="closed">
+
+<section class="story" id="story" aria-label="四季">
+  <div class="stage">
+    <div class="world">
+      <div class="scene" data-s="0"><picture><source media="(min-aspect-ratio:1/1)" srcset="assets/img/spring-l.webp"><img src="assets/img/spring-p.webp" alt="春天的淡水河與觀音山，岸邊開滿花" fetchpriority="high"></picture></div>
+      <div class="scene" data-s="1"><picture><source media="(min-aspect-ratio:1/1)" srcset="assets/img/summer-l.webp"><img src="assets/img/summer-p.webp" alt="夏天的淡水河，樹葉濃綠" fetchpriority="low"></picture></div>
+      <div class="scene" data-s="2"><picture><source media="(min-aspect-ratio:1/1)" srcset="assets/img/autumn-l.webp"><img src="assets/img/autumn-p.webp" alt="秋天傍晚的淡水河，滿樹紅葉" fetchpriority="low"></picture></div>
+      <div class="scene" data-s="3"><picture><source media="(min-aspect-ratio:1/1)" srcset="assets/img/winter-l.webp"><img src="assets/img/winter-p.webp" alt="冬天夜晚的淡水河，對岸亮著燈" fetchpriority="low"></picture></div>
+      <div class="scene" data-s="4"><picture><source media="(min-aspect-ratio:1/1)" srcset="assets/img/spring-l.webp"><img src="assets/img/spring-p.webp" alt="又回到春天"></picture></div>
+      <div class="fall" aria-hidden="true"></div>
+      <div class="hang" id="hang"></div>
+      <div class="card" data-cap="4">
+        <p>又到春天，我們結婚</p>
+        <h2>陳彥佑<i>＆</i>呂歆予</h2>
+        <p class="d">2027.3.20（六）</p>
+      </div>
+      <div class="facade" aria-hidden="true">
+        <picture><source media="(min-aspect-ratio:1/1)" srcset="assets/img/wall-l.webp"><img src="assets/img/wall-p.webp" alt=""></picture>
+        <div class="win"><b class="sh l"></b><b class="sh r"></b></div>
+      </div>
+      <div class="cats">
+        <button class="cat a" type="button" aria-label="摸摸橘貓"><img class="back" src="assets/img/cat-a-back.webp" alt=""><img class="front" src="assets/img/cat-a-front.webp" alt=""><img class="blink" src="assets/img/cat-a-blink.webp" alt=""></button>
+        <button class="cat b" type="button" aria-label="摸摸灰貓"><img class="back" src="assets/img/cat-b-back.webp" alt=""><img class="front" src="assets/img/cat-b-front.webp" alt=""><img class="blink" src="assets/img/cat-b-blink.webp" alt=""></button>
+        <img class="wear scarf" src="assets/img/scarf.webp" alt=""><img class="wear wed" src="assets/img/wedding.webp" alt="">
+        <img class="tail a" src="assets/img/tail-a.webp" alt=""><img class="tail b" src="assets/img/tail-b.webp" alt="">
+        <span class="meow" aria-hidden="true">喵</span>
+      </div>
+    </div>
+
+    <div class="cap" data-cap="0"><b>春</b><span>花開了</span></div>
+    <div class="cap" data-cap="1"><b>夏</b><span>日頭長了</span></div>
+    <div class="cap" data-cap="2"><b>秋</b><span>風涼了</span></div>
+    <div class="cap" data-cap="3"><b>冬</b><span>靠近一點</span></div>
+
+    <nav class="year" aria-label="四季選單">
+      <a href="#s0" data-go="0">春</a><a href="#s1" data-go="1">夏</a><a href="#s2" data-go="2">秋</a><a href="#s3" data-go="3">冬</a><a class="info" href="#invite">婚禮資訊</a>
+    </nav>
+    <p class="hint" aria-hidden="true">往下滑，看四季</p>
+
+    <div class="cover">
+      <h1><span>陳彥佑</span><i>＆</i><span>呂歆予</span></h1>
+      <p>我們要結婚了　2027.3.20</p>
+    </div>
+    <button class="open" id="open" type="button" aria-label="推開窗，打開喜帖"><span>推開窗</span></button>
+  </div>
+</section>
+
+<main id="main">
+  <section class="invite" id="invite">
+    <div class="in">
+      <div class="say">
+        <h2>春分前一天，<br>在淡水等您</h2>
+        <p>四季走過一圈，又回到春天。<br>誠摯邀請您，來見證我們的婚禮。</p>
+      </div>
+      <div class="date">
+        <p class="big"><time datetime="2027-03-20">3.20</time></p>
+        <p>2027 年，星期六<br>農曆二月十三</p>
+      </div>
+      <ul class="times">
+        <li><time datetime="2027-03-20T11:00+08:00">11:00</time><span>證婚</span></li>
+        <li><time datetime="2027-03-20T12:00+08:00">12:00</time><span>午宴開始</span></li>
+      </ul>
+      <p class="btns"><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E5%BD%A5%E4%BD%91%E8%88%87%E6%AD%86%E4%BA%88%E7%9A%84%E5%A9%9A%E7%A6%AE&amp;dates=20270320T030000Z/20270320T060000Z&amp;details=11%3A00%20%E8%AD%89%E5%A9%9A%0A12%3A00%20%E5%8D%88%E5%AE%B4%E9%96%8B%E5%A7%8B&amp;location=%E6%B7%A1%E6%B0%B4%E5%98%89%E5%BB%AC">加入 Google 日曆</a><a class="btn" id="ics" href="wedding.ics">加入 Apple 行事曆</a></p>
+    </div>
+  </section>
+
+  <section class="venue" id="venue">
+    <div class="in">
+      <h2>淡水嘉廬</h2>
+      <p>地址、地圖和交通方式確認後，會放在這裡。</p>
+    </div>
+  </section>
+
+  <section class="count" id="count">
+    <div class="in"><p>距離那一天<br><span id="cd"><strong id="days">–</strong> 天</span></p></div>
+    <div class="peek" aria-hidden="true"><img src="assets/img/cat-a-front.webp" alt=""><img src="assets/img/cat-b-front.webp" alt=""></div>
+  </section>
+
+  <section class="rsvp" id="rsvp">
+    <div class="in">
+      <div><h2>您會來嗎？</h2><p>麻煩留個資料，方便我們安排座位。</p></div>
+      <form id="form">
+        <label for="name">姓名<input id="name" name="name" autocomplete="name" required></label>
+        <label for="phone">聯絡電話<input id="phone" name="phone" type="tel" autocomplete="tel" required></label>
+        <fieldset><legend>是否出席</legend>
+          <label class="opt"><input type="radio" id="yes" name="go" value="yes" required checked><span>會出席</span></label>
+          <label class="opt"><input type="radio" id="no" name="go" value="no"><span>無法出席</span></label></fieldset>
+        <div class="nums" id="nums">
+          <label for="n">出席人數（含自己）<input id="n" type="number" inputmode="numeric" min="1" max="10" value="1"></label>
+          <label for="v">其中幾位吃素<input id="v" type="number" inputmode="numeric" min="0" max="10" value="0"></label>
+          <label for="k">兒童座椅<input id="k" type="number" inputmode="numeric" min="0" max="5" value="0"></label>
+        </div>
+        <label for="msg">想跟新人說的話（選填）<textarea id="msg" rows="3"></textarea></label>
+        <button class="btn solid" type="submit">送出回覆</button>
+        <p class="done" id="done" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="soon">
+    <div class="in">
+      <img src="assets/img/nap.webp" alt="睡著的橘貓" loading="lazy" width="420" height="220">
+      <div><h2>這些還在準備</h2><p>穿著建議、停車資訊和座位查詢，好了就會出現在這裡。</p></div>
+    </div>
+  </section>
+
+  <footer><p>三月二十日，淡水見</p><p class="n">陳彥佑 ＆ 呂歆予</p></footer>
 </main>
+<script src="assets/app.js"></script>
 </body>
 </html>
