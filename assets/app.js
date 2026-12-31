@@ -4,7 +4,7 @@ const PHOTOS = {spring:'', summer:'', autumn:'', winter:''};
 // 預覽期間，沒照片的季節先顯示「照片待放」。正式寄出前改成 false。
 const PREVIEW = true;
 // 出席回覆要送去的網址（rsvp/Code.gs 部署後的網址，結尾是 /exec）。沒填之前，表單只是示範，不會送出。
-const RSVP_URL = '';
+const RSVP_URL = 'https://script.google.com/macros/s/AKfycbxg2XItuIYIqtu1YqMK90nJsqocx4iudAsz5VbcleVgbAfMpYT0MDeIPAVwnEpBa-Mznw/exec';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const body = document.body, story = $('#story'), stage = $('.stage'), cats = $$('.cat');
