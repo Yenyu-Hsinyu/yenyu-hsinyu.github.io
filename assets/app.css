@@ -1,5 +1,5 @@
-@font-face{font-family:Iansui;src:url(fonts/iansui.woff2?v=7) format("woff2");font-display:swap}
-@font-face{font-family:Huninn;src:url(fonts/huninn.woff2?v=7) format("woff2");font-display:swap}
+@font-face{font-family:Iansui;src:url(fonts/iansui.woff2?v=8) format("woff2");font-display:swap}
+@font-face{font-family:Huninn;src:url(fonts/huninn.woff2?v=8) format("woff2");font-display:swap}
 :root{--wall:#f4f6f1;--ink:#14493c;--green:#1f7a63;--deep:#14493c;--orange:#ea8f35;--hand:Iansui,"Klee One","BiauKai","DFKai-SB",serif;
  --ar:.428571;--feet:15.714%;--cats:62.2%;--wl:14.44%;--wt:45.24%;--ww:71.12%;--wh:39.05%;--hx:67%;--hy:40.6%;--hw:37%;--tl:20%;--tt:9.524%;--tw:90%;--tp:86.3%;--bt:69.4%;--bw:13.8%;--cw:36%}
 *{box-sizing:border-box;min-width:0}
@@ -137,7 +137,7 @@ footer{background:var(--deep);color:#fff;text-align:center;padding:64px 24px max
  .cap{left:max(28px,8vw);top:16svh}.cap b{font-size:min(13vw,26svh)}.cap span{font-size:28px}
 }
 @media(min-width:760px){
- .invite .in{grid-template-columns:1fr 1fr;column-gap:64px;align-items:center}.btns{grid-column:2}.times{grid-column:2;grid-row:2}.date{grid-column:1;grid-row:2/4}.say{grid-column:1/-1}
+ .invite .in{grid-template-columns:1fr 1fr;column-gap:64px;align-items:center}.invite .btns{grid-column:2}.times{grid-column:2;grid-row:2}.date{grid-column:1;grid-row:2/4}.say{grid-column:1/-1}
  .date .big{font-size:clamp(108px,17vw,190px)}
  .rsvp .in{grid-template-columns:2fr 3fr}.nums{grid-template-columns:1fr 1fr}.nums label{align-content:end}
  .soon .in{grid-template-columns:340px 1fr;gap:56px}.soon img{width:100%}
