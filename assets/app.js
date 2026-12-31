@@ -79,18 +79,18 @@ function tick() {
 tick();
 
 if (self !== top) $('#ics').hidden = true; // 內嵌預覽不能下載檔案
-const FIELDS = ['name','phone','email','line','rel','lunch','vow','adult','child','chair','veg','card','post','msg'];
+// 試算表的「喜帖種類」「收件資料」兩欄已停用，會留空；欄位順序由 rsvp/Code.gs 決定，不要刪欄
+const FIELDS = ['name','phone','email','line','rel','lunch','vow','adult','child','chair','veg','msg'];
 const form = $('#form'), NUM = ['adult','child','chair','veg'];
 const chosen = n => form.querySelector(`[name=${n}]:checked`)?.value || '';
 function sync() {
   const coming = $('#lunch1').checked || $('#vow1').checked || $('#vow2').checked;
   $('#nums').hidden = !coming; NUM.forEach(n => $('#' + n).disabled = !coming);
-  $('#postbox').hidden = !($('#card2').checked || $('#card3').checked);
 }
 function answers() {
   const out = {};
   for (const k of FIELDS) out[k] = NUM.includes(k) ? ($('#nums').hidden ? 0 : +$('#' + k).value)
-    : k === 'post' && $('#postbox').hidden ? '' : $('#' + k) ? $('#' + k).value.trim() : chosen(k);
+    : $('#' + k) ? $('#' + k).value.trim() : chosen(k);
   return out;
 }
 form.addEventListener('change', sync); sync();
