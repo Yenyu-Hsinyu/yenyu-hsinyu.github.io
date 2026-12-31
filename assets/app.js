@@ -60,10 +60,23 @@ cats.forEach(c => c.classList.add('look'));
 draw();
 if (/^#(invite|venue|count|rsvp)$/.test(location.hash)) { open(true); requestAnimationFrame(() => $(location.hash).scrollIntoView({behavior:'instant'})) } else scrollTo(0, 0);
 
-// 倒數（以台灣日期計算）
-const today = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Taipei'}).format(new Date());
-const left = Math.round((Date.parse('2027-03-20') - Date.parse(today)) / 864e5);
-if (left > 0) $('#days').textContent = left; else $('#count .in').innerHTML = `<p><strong style="font-size:64px">${left ? '謝謝您來' : '就是今天'}</strong></p>`;
+// 倒數到證婚開始（台灣時間）
+const goal = Date.parse('2027-03-20T11:00:00+08:00');
+function tick() {
+  const t = Math.floor((goal - Date.now()) / 1000);
+  if (t <= 0) {
+    const day = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Taipei'}).format(new Date());
+    $('#count .in').innerHTML = `<p class="big">${day > '2027-03-20' ? '謝謝您來' : '就是今天'}</p>`;
+    return;
+  }
+  const two = n => String(n).padStart(2, '0');
+  $('#cd-d').textContent = Math.floor(t / 86400);
+  $('#cd-h').textContent = two(Math.floor(t / 3600) % 24);
+  $('#cd-m').textContent = two(Math.floor(t / 60) % 60);
+  $('#cd-s').textContent = two(t % 60);
+  setTimeout(tick, 1000 - Date.now() % 1000);
+}
+tick();
 
 if (self !== top) $('#ics').hidden = true; // 內嵌預覽不能下載檔案
 const form = $('#form');
