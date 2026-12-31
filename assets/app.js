@@ -7,7 +7,7 @@ const PREVIEW = true;
 const RSVP_URL = 'https://script.google.com/macros/s/AKfycbxg2XItuIYIqtu1YqMK90nJsqocx4iudAsz5VbcleVgbAfMpYT0MDeIPAVwnEpBa-Mznw/exec';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const body = document.body, story = $('#story'), stage = $('.stage'), cats = $$('.cat');
+const body = document.body, story = $('#story'), stage = $('.stage'), cat = $('.cat');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 const paw = '<svg viewBox="0 0 40 36" fill="#fff" aria-hidden="true"><ellipse cx="20" cy="25" rx="10" ry="8.5"/><ellipse cx="6" cy="16" rx="4" ry="5.4"/><ellipse cx="15" cy="7.5" rx="4.2" ry="5.8"/><ellipse cx="25.5" cy="7.5" rx="4.2" ry="5.8"/><ellipse cx="34" cy="16" rx="4" ry="5.4"/></svg>';
@@ -16,9 +16,7 @@ $('#hang').innerHTML = Object.entries(names).map(([k,[n,c]], i) => PHOTOS[k] || 
   `<div class="pic" data-cap="${i}"><figure>${PHOTOS[k] ? `<img src="${PHOTOS[k]}" alt="${n}天的婚紗照">` : `<div class="ph" style="--p:${c}"><span>${paw}照片待放</span></div>`}</figure></div>` : '').join('');
 const scenes = $$('.scene'), caps = $$('[data-cap]'), links = $$('[data-go]');
 const step = () => (story.offsetHeight - innerHeight) / 4.3;
-let now = -1, timers = {};
-const face = (cat, on) => { if (cat.classList.contains('look') === on) return; cat.classList.toggle('look', on); cat.classList.remove('turn'); void cat.offsetWidth; cat.classList.add('turn') };
-const resting = () => body.classList.contains('closed') || now === 4;
+let now = -1, timer;
 function draw() {
   const p = Math.max(0, scrollY) / step(); let s = 0;
   for (let i = 1; i < 5; i++) {
@@ -30,12 +28,11 @@ function draw() {
   scenes[0].style.visibility = p >= 1 ? 'hidden' : '';
   body.classList.toggle('moved', p > .12);
   if (s === now) return; now = s;
-  window.Seasons?.go(s);
+  window.Cat?.go(s); window.Seasons?.go(s);
   $('.cats').classList.toggle('hop', s === 4);
   for (let i = 0; i < 5; i++) stage.classList.toggle('s' + i, i === s);
   caps.forEach(c => c.classList.toggle('on', +c.dataset.cap === s));
   links.forEach(a => a.classList.toggle('on', +a.dataset.go === s));
-  cats.forEach((c, i) => setTimeout(() => face(c, resting()), i * 130));
 }
 let queued = 0;
 const ask = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; draw() }) };
@@ -45,20 +42,17 @@ history.scrollRestoration = 'manual';
 function open(fast) {
   if (!body.classList.contains('closed')) return;
   body.classList.add('opening'); body.classList.remove('closed');
-  cats.forEach((c, i) => setTimeout(() => face(c, resting()), fast ? 0 : 420 + i * 220));
   if (!calm) setTimeout(() => window.Seasons?.start(), fast ? 0 : 1300);
   setTimeout(() => body.classList.remove('opening'), 2800);
 }
 $('#open').addEventListener('click', () => open());
 links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({top: a.dataset.go * step(), behavior: calm ? 'auto' : 'smooth'}) }));
 
-cats.forEach((c, i) => c.addEventListener('click', () => {
-  const m = $('.meow'); m.style.left = i ? '66%' : '20%'; m.textContent = i ? '喵？' : '喵～'; m.classList.add('on'); face(c, true);
-  clearTimeout(timers[i]); clearTimeout(timers.m);
-  timers.m = setTimeout(() => m.classList.remove('on'), 1500); timers[i] = setTimeout(() => face(c, resting()), 1900);
-}));
+cat.addEventListener('click', () => {
+  const m = $('.meow'); m.textContent = ['喵～','喵？','呼嚕…','zzZ','喵！'][Math.max(0, now)]; m.classList.add('on'); window.Cat?.poke();
+  clearTimeout(timer); timer = setTimeout(() => m.classList.remove('on'), 1500);
+});
 
-cats.forEach(c => c.classList.add('look'));
 draw();
 if (/^#(invite|venue|count|rsvp)$/.test(location.hash)) { open(true); requestAnimationFrame(() => $(location.hash).scrollIntoView({behavior:'instant'})) } else scrollTo(0, 0);
 

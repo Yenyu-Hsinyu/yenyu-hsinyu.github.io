@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Yenyu &amp; Hsinyu 的喜帖</title>
-<meta name="claude:search" content="A digital wedding invitation in Traditional Chinese. A tap opens green window shutters, two cats turn to watch the river, and scrolling carries the same view through spring, summer, autumn and winter to the wedding date, venue, countdown and an RSVP form. Hand-painted illustration style.">
+<meta name="claude:search" content="A digital wedding invitation in Traditional Chinese. A tap opens green window shutters, the couple's own long-haired orange cat (animated photo cutouts) rests on the sill, and scrolling carries the same view through spring, summer, autumn and winter to the wedding date, venue, countdown and an RSVP form. Hand-painted illustration style.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="2027 年 3 月 20 日，淡水嘉廬。誠摯邀請您來見證我們的婚禮。">
 <meta name="theme-color" content="#f4f6f1">
-<link rel="preload" href="assets/fonts/iansui.woff2?v=6" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=6">
+<link rel="preload" href="assets/fonts/iansui.woff2?v=7" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css?v=7">
 </head>
 <body class="closed">
 
@@ -32,10 +32,7 @@
         <div class="win"><b class="sh l"></b><b class="sh r"></b></div>
       </div>
       <div class="cats">
-        <button class="cat a" type="button" aria-label="摸摸橘貓"><span class="br"><img class="back" src="assets/img/cat-a-body-back.webp" alt=""><img class="front" src="assets/img/cat-a-body-front.webp" alt=""><span class="head"><img class="back" src="assets/img/cat-a-head-back.webp" alt=""><img class="front" src="assets/img/cat-a-head-front.webp" alt=""><img class="blink" src="assets/img/cat-a-head-blink.webp" alt=""></span></span></button>
-        <button class="cat b" type="button" aria-label="摸摸灰貓"><span class="br"><img class="back" src="assets/img/cat-b-body-back.webp" alt=""><img class="front" src="assets/img/cat-b-body-front.webp" alt=""><span class="head"><img class="back" src="assets/img/cat-b-head-back.webp" alt=""><img class="front" src="assets/img/cat-b-head-front.webp" alt=""><img class="blink" src="assets/img/cat-b-head-blink.webp" alt=""></span></span></button>
-        <img class="wear scarf" src="assets/img/scarf.webp" alt=""><img class="wear wed" src="assets/img/wedding.webp" alt="">
-        <img class="tail a" src="assets/img/tail-a.webp" alt=""><img class="tail b" src="assets/img/tail-b.webp" alt="">
+        <button class="cat" type="button" aria-label="摸摸 Aslan"><img class="pose" src="assets/cat/spring.webp" alt=""><img class="pose" src="assets/cat/summer.webp" alt=""><img class="pose" src="assets/cat/autumn.webp" alt=""><img class="pose" src="assets/cat/winter.webp" alt=""><canvas id="cat"></canvas></button>
         <span class="meow" aria-hidden="true">喵</span>
       </div>
     </div>
@@ -87,7 +84,7 @@
 
   <section class="count" id="count">
     <div class="in"><p>距離那一天還有</p><p class="cd" id="cd" role="timer"><span class="dd"><strong id="cd-d">–</strong>天</span><span><strong id="cd-h">–</strong>時</span><span><strong id="cd-m">–</strong>分</span><span><strong id="cd-s">–</strong>秒</span></p></div>
-    <div class="peek" aria-hidden="true"><img src="assets/img/cat-a-front.webp" alt=""><img src="assets/img/cat-b-front.webp" alt=""></div>
+    <div class="peek" aria-hidden="true"><img src="assets/cat/peek.webp" alt="" loading="lazy"></div>
   </section>
 
   <section class="rsvp" id="rsvp">
@@ -134,14 +131,15 @@
 
   <section class="soon">
     <div class="in">
-      <img src="assets/img/nap.webp" alt="睡著的橘貓" loading="lazy" width="420" height="220">
+      <img src="assets/cat/nap.webp" alt="捲成一團睡著的 Aslan" loading="lazy" width="720" height="539">
       <div><h2>這些還在準備</h2><p>穿著建議、交通與停車和座位查詢，好了就會出現在這裡。</p></div>
     </div>
   </section>
 
   <footer><p>三月二十日，淡水見</p><p class="n">Yenyu &amp; Hsinyu</p></footer>
 </main>
-<script src="assets/seasons.js?v=6"></script>
-<script src="assets/app.js?v=6"></script>
+<script src="assets/cat.js?v=7"></script>
+<script src="assets/seasons.js?v=7"></script>
+<script src="assets/app.js?v=7"></script>
 </body>
 </html>
