@@ -1,0 +1,144 @@
+@font-face{font-family:Iansui;src:url(fonts/iansui.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Huninn;src:url(fonts/huninn.woff2) format("woff2");font-display:swap}
+:root{--wall:#f4f6f1;--ink:#14493c;--green:#1f7a63;--deep:#14493c;--orange:#ea8f35;--hand:Iansui,"Klee One","BiauKai","DFKai-SB",serif;
+ --ar:.428571;--feet:15.714%;--cats:62.2%;--wl:14.44%;--wt:45.24%;--ww:71.12%;--wh:39.05%;--hx:67%;--hy:40.6%;--hw:37%;--ct:57.6%}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:light;background:var(--wall);color:var(--ink);font:17px/1.8 Huninn,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+body.closed{overflow:hidden;height:100svh}
+h1,h2,p,ul{margin:0;padding:0}i{font-style:normal}
+h1,h2{font-family:var(--hand);font-weight:400;line-height:1.3}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+
+/* 四季：同一個窗景，捲動換季 */
+.story{height:560vh;height:560svh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--wall)}
+.world{position:absolute;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:900/2100;width:max(100vw,calc(100svh*var(--ar)))}
+.scene,.scene img,.facade,.facade img,.fall{position:absolute;inset:0;width:100%;height:100%}
+.scene img,.facade img{display:block}
+.scene+.scene{visibility:hidden}
+.cats{position:absolute;left:50%;bottom:var(--feet);width:var(--cats);aspect-ratio:560/440;transform:translate(-50%,1.2%);z-index:5}
+.cat{position:absolute;top:0;width:53.57%;height:100%;transform-origin:50% 100%}
+.cat.a{left:0}.cat.b{left:46.43%}
+.cat img,.wear{position:absolute;inset:0;width:100%;height:100%}
+.cat .front,.cat .blink{visibility:hidden}
+.cat.look .back{visibility:hidden}.cat.look .front{visibility:visible}
+.cat.look .blink{animation:blink 4.6s infinite}.cat.b.look .blink{animation-delay:1.7s}
+.cat.turn{animation:turn .32s}
+@keyframes blink{0%,94%{visibility:hidden}95%,99%{visibility:visible}100%{visibility:hidden}}
+@keyframes turn{40%{transform:scale(.86,1.04)}}
+.wear{pointer-events:none;opacity:0;transform:translateY(-4%);transition:.5s}
+.s3 .scarf,.s4 .wed{opacity:1;transform:none}
+.tail{position:absolute;width:35.7%;top:95%;pointer-events:none}
+.tail.a{left:18.9%;transform-origin:22% 4%;animation:sway 3.8s ease-in-out infinite alternate}
+.tail.b{left:45.4%;transform-origin:78% 4%;animation:sway 3.1s ease-in-out infinite alternate-reverse}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}
+.meow{position:absolute;left:20%;top:-13%;font:26px/1 var(--hand);background:#fff;color:var(--ink);padding:9px 12px;border-radius:18px 18px 18px 3px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.meow.on{opacity:1;transform:none}
+
+.fall i{position:absolute;top:22%;width:2.1%;aspect-ratio:1/.7;border-radius:80% 10% 70% 20%;background:var(--c,#f7b9c6);opacity:0;animation:fall 9s linear infinite}
+@keyframes fall{0%{opacity:0;transform:none}8%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(620deg)}}
+.s1 .fall i:nth-child(n+3),.s3 .fall i{display:none}.s1 .fall i{--c:#8ed15c}.s2 .fall i{--c:#d9531e}.s2 .fall i:nth-child(odd){--c:#f6bf45}
+
+/* 樹枝上的照片 */
+.hang,.card{position:absolute;left:var(--hx);top:max(var(--hy),calc(100% - 100svh + 70px));transform-origin:50% 0;z-index:4}
+.hang{width:var(--hw);margin-left:calc(var(--hw)/-2);animation:swing 5s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.pic{position:absolute;inset:0 0 auto;padding-top:22%;opacity:0;transform:translateY(-8px);transition:.45s;visibility:hidden}
+.pic.on{opacity:1;transform:none;visibility:visible}
+.pic::before,.card::before{content:"";position:absolute;left:50%;top:0;width:2px;background:#6b4a45;height:22%}
+.pic::before{height:18%}
+.pic figure{margin:0;background:#fff;padding:5% 5% 16%;box-shadow:0 6px 14px #1018}
+.pic .ph{aspect-ratio:4/5;display:grid;place-items:center;background:var(--p);color:#fff;text-align:center;font-size:14px;line-height:1.5}
+.pic .ph svg{width:38%;display:block;margin:0 auto 4px}
+.pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.card{left:50%;width:min(74vw,340px);margin-left:calc(min(74vw,340px)/-2);background:#fff;color:var(--ink);text-align:center;padding:18px 12px 20px;margin-top:34px;box-shadow:0 8px 20px #0a3a3040;opacity:0;visibility:hidden;transition:.45s;transform:translateY(-10px)}
+.card::before{left:78%;top:-60px;height:60px}
+.card.on{opacity:1;visibility:visible;transform:none}
+.card h2{font-size:clamp(27px,7.6vw,34px);white-space:nowrap}.card i{font-size:.6em;margin:0 .3em}.card .d{font:22px/1.3 var(--hand)}
+
+.cap{position:absolute;left:max(18px,calc(50vw - 560px));top:78px;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--hand);opacity:0;visibility:hidden;transform:translateY(12px);transition:.45s;color:#14493c;z-index:3}
+.cap.on{opacity:1;visibility:visible;transform:none}
+.cap b{font-weight:400;font-size:clamp(76px,21vw,136px);line-height:1}
+.cap span{writing-mode:vertical-rl;font-size:clamp(21px,5.6vw,30px);line-height:1.2;letter-spacing:.12em;padding-top:10px}
+.s1 .cap{color:#062c45}.s2 .cap{color:#4a1710}.s3 .cap{color:#fff}
+.year{position:absolute;top:12px;left:0;right:0;display:flex;justify-content:center;gap:2px;z-index:7;font-family:var(--hand);font-size:21px}
+.year a{color:var(--ink);text-decoration:none;min-width:44px;height:44px;display:grid;place-items:center;border-radius:22px}
+.s1 .year a{color:#062c45}.s3 .year a{color:#fff}.s2 .year a{color:#4a1710}
+.stage .year a.on{background:#fff;color:var(--ink)}
+.stage .year .info{background:var(--deep);color:#fff;padding:0 16px;margin-left:8px;font-size:18px}
+.hint{position:absolute;bottom:max(8px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:15px;color:#26443c;z-index:6;transition:.4s}
+.moved .hint{opacity:0}
+
+/* 封面：綠色木窗 */
+.facade{transform-origin:50% 84.3%;z-index:2;transition:transform 1.5s cubic-bezier(.6,0,.3,1) .85s,opacity .8s linear 1.35s,visibility 0s 2.4s}
+.win{position:absolute;left:var(--wl);top:var(--wt);width:var(--ww);height:var(--wh);perspective:900px;perspective-origin:50% 40%}
+.sh{position:absolute;top:0;width:50.2%;height:100%;background:url(img/shutter.webp) 0 0/100% 100%;transition:transform 1.3s cubic-bezier(.5,0,.2,1)}
+.sh.l{left:0;transform-origin:0 50%}.sh.r{right:0;transform-origin:100% 50%;background-position:0 0}
+.cover{position:absolute;left:16px;right:16px;top:0;height:calc(100svh - max(100vw,100svh*var(--ar))/var(--ar)*(1 - .4286));z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .4s,visibility 0s .4s}
+.cover h1{font-size:clamp(34px,10.4vw,58px);line-height:1.15;white-space:nowrap}.cover i{font-size:.55em;margin:0 .35em}
+.cover p{font-size:18px;line-height:1.5;margin-top:8px}
+.open{position:absolute;inset:0;z-index:8;width:100%}
+.open span{position:absolute;left:50%;bottom:calc(max(100vw,100svh*var(--ar))/var(--ar)*.405);margin-left:-58px;width:116px;background:#fff;color:var(--ink);font:24px/1 var(--hand);padding:15px 0;border-radius:4px;box-shadow:0 5px 0 #0d3d32;transform-origin:50% -30px;animation:swing 2s ease-in-out infinite alternate;transition:opacity .3s}
+.open span::before{content:"";position:absolute;left:50%;top:-27px;width:38px;height:38px;margin-left:-19px;border:solid #fff;border-width:2px 0 0 2px;transform:rotate(45deg);z-index:-1}
+.open:focus-visible{outline:0}.open:focus-visible span{outline:3px solid var(--orange);outline-offset:4px}
+body:not(.closed) .sh.l{transform:rotateY(-112deg)}body:not(.closed) .sh.r{transform:rotateY(112deg)}
+body:not(.closed) .facade{transform:scale(2.6);opacity:0;visibility:hidden}
+body:not(.closed) .cover{opacity:0;visibility:hidden}
+body:not(.closed) .open{pointer-events:none;visibility:hidden;transition:visibility 0s .3s}body:not(.closed) .open span{opacity:0}
+.closed .year,.closed .hint,.closed .cap,.closed .hang{opacity:0;visibility:hidden}
+.year,.cap,.hang{transition:opacity .6s .0s,transform .45s}
+.opening .year,.opening .cap,.opening .hang,.opening .hint{transition-delay:1.9s}
+
+/* 婚禮資訊 */
+.in{max-width:1040px;margin:auto;padding:clamp(56px,9vw,104px) max(24px,5vw)}
+main h2{font-size:clamp(34px,9vw,52px)}
+.invite .in{display:grid;gap:36px}
+.say p{margin-top:16px}
+.date{display:grid;gap:22px}
+.date .big{font:clamp(108px,32vw,220px)/.8 var(--hand);color:var(--green);margin-left:-.04em}
+.times{list-style:none;border-top:2px solid var(--ink)}
+.times li{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding:12px 0;font:30px/1.4 var(--hand)}
+.times time{font-size:42px;line-height:1.2}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-grid;place-items:center;min-height:50px;padding:0 22px;border:2px solid var(--green);border-radius:4px;color:var(--ink);text-decoration:none}
+.btn:hover{background:#fff}.btn.solid{background:var(--green);color:#fff;font-size:19px}.btn.solid:hover{background:var(--deep)}
+.btn[hidden]{display:none}
+.venue{background:var(--green);color:#fff}.venue h2{font-size:clamp(50px,15vw,96px);line-height:1.15}.venue p{margin-top:12px}
+.venue :focus-visible{outline-color:#fff}
+.count{background:#8fd0dc;position:relative;overflow:hidden}
+.count .in{padding-bottom:clamp(170px,30vw,230px);text-align:center;font:24px/1.3 var(--hand)}
+.count strong{font-weight:400;font-size:clamp(110px,34vw,190px);line-height:1;letter-spacing:-.02em}
+.peek{position:absolute;bottom:0;left:50%;width:300px;height:142px;transform:translateX(-50%)}
+.peek img{position:absolute;top:0;left:0;width:164px}.peek img+img{left:136px;top:8px}
+.rsvp .in{display:grid;gap:32px}
+form{display:grid;gap:20px}form label,legend{display:grid;gap:6px;font-size:16px;padding:0}
+input,textarea{font:17px/1.5 Huninn,"PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#fff;border:2px solid #9dbcb1;border-radius:4px;padding:11px 12px;width:100%;margin:0}
+input:focus,textarea:focus{outline:0;border-color:var(--green)}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}legend{margin-bottom:6px}
+.opt{position:relative}.opt input{position:absolute;opacity:0;inset:0;height:100%}.opt span{border:2px solid #9dbcb1;border-radius:4px;background:#fff;text-align:center;padding:11px;font-size:17px;line-height:1.5}
+.opt input:checked+span{background:var(--orange);border-color:var(--orange);color:#2c1503}.opt input:focus-visible+span{outline:3px solid var(--green);outline-offset:2px}
+.nums{display:grid;gap:20px}.nums[hidden]{display:none}
+.done:empty{display:none}.done{background:#fff;border:2px solid var(--orange);border-radius:4px;padding:12px 16px}
+.soon{background:#e4ece4}.soon .in{display:grid;gap:20px;align-items:center}.soon img{width:min(300px,78%);height:auto}.soon p{margin-top:8px}
+footer{background:var(--deep);color:#fff;text-align:center;padding:64px 24px max(72px,env(safe-area-inset-bottom));font:30px/1.4 var(--hand)}footer .n{font-size:20px;margin-top:10px}
+
+@media(min-aspect-ratio:1/1){
+ :root{--ar:1.6;--feet:18.8%;--cats:19.6%;--wl:38.8%;--wt:35.28%;--ww:22.4%;--wh:45.92%;--hx:66%;--hy:26.5%;--hw:12%}
+ .world{aspect-ratio:2000/1250}
+ .facade{transform-origin:50% 81.2%}
+ .fall i{width:.8%}
+ .cover{height:calc(100svh - max(100vw,100svh*var(--ar))/var(--ar)*(1 - .33))}
+ .cover h1{font-size:clamp(34px,min(5vw,9svh),76px)}
+ .open span{bottom:calc(max(100vw,100svh*var(--ar))/var(--ar)*.52)}
+ .cap{left:max(28px,8vw);top:16svh}.cap b{font-size:min(13vw,26svh)}.cap span{font-size:28px}
+}
+@media(min-width:760px){
+ .invite .in{grid-template-columns:1fr 1fr;column-gap:64px;align-items:center}.btns{grid-column:2}.times{grid-column:2;grid-row:2}.date{grid-column:1;grid-row:2/4}.say{grid-column:1/-1}
+ .date .big{font-size:clamp(108px,17vw,190px)}
+ .rsvp .in{grid-template-columns:2fr 3fr}.nums{grid-template-columns:repeat(3,1fr)}.nums label{align-content:end}
+ .soon .in{grid-template-columns:340px 1fr;gap:56px}.soon img{width:100%}
+ .venue .in{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:end}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}html{scroll-behavior:auto}.fall{display:none}}

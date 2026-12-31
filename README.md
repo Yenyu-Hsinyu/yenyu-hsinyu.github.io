@@ -1,1 +1,8 @@
-# Yenyu.Hsinyu.github.io
+# 彥佑與歆予的電子喜帖
+
+靜態網頁，`main` 分支根目錄就是網站內容。
+
+- 換照片：把照片放進 `assets/photos/`，在 `assets/app.js` 最上面的 `PHOTOS` 填檔名。沒照片的季節在 `PREVIEW = false` 時不會顯示相框。
+- 出席回覆：在 `assets/app.js` 填 `RSVP_URL`。沒填之前表單只是示範。
+- 插畫：由 `art/paint.js` 畫出，改完執行 `node art/render.js` 重新輸出到 `assets/img/`。貓的毛色在 `CATS`。
+- 改網頁文字後要重跑 `art/fonts.sh`，不然新字會用系統字型。字型為 Iansui 與 Huninn（SIL OFL 1.1）。
