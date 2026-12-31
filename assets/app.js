@@ -14,8 +14,6 @@ const paw = '<svg viewBox="0 0 40 36" fill="#fff" aria-hidden="true"><ellipse cx
 const names = {spring:['春','#e58aa2'], summer:['夏','#1c7f86'], autumn:['秋','#b0522c'], winter:['冬','#4b5a92']};
 $('#hang').innerHTML = Object.entries(names).map(([k,[n,c]], i) => PHOTOS[k] || PREVIEW ?
   `<div class="pic" data-cap="${i}"><figure>${PHOTOS[k] ? `<img src="${PHOTOS[k]}" alt="${n}天的婚紗照">` : `<div class="ph" style="--p:${c}"><span>${paw}照片待放</span></div>`}</figure></div>` : '').join('');
-$('.fall').innerHTML = Array.from({length:9}, (_, i) => `<i style="left:${35 + i*7.3%62}%;--dx:${-90 - i*37%120}px;--dy:${46 + i*13%30}svh;animation-delay:${-i*1.13}s;animation-duration:${7 + i%4}s"></i>`).join('');
-
 const scenes = $$('.scene'), caps = $$('[data-cap]'), links = $$('[data-go]');
 const step = () => (story.offsetHeight - innerHeight) / 4.3;
 let now = -1, timers = {};
@@ -29,8 +27,11 @@ function draw() {
     scenes[i].style.clipPath = t < 1 ? `circle(${(calm ? (t > .5 ? 1 : 0) : t*t) * 125}% at 50% 78%)` : 'none';
     if (t > .55) s = i;
   }
+  scenes[0].style.visibility = p >= 1 ? 'hidden' : '';
   body.classList.toggle('moved', p > .12);
   if (s === now) return; now = s;
+  window.Seasons?.go(s);
+  $('.cats').classList.toggle('hop', s === 4);
   for (let i = 0; i < 5; i++) stage.classList.toggle('s' + i, i === s);
   caps.forEach(c => c.classList.toggle('on', +c.dataset.cap === s));
   links.forEach(a => a.classList.toggle('on', +a.dataset.go === s));
@@ -45,6 +46,7 @@ function open(fast) {
   if (!body.classList.contains('closed')) return;
   body.classList.add('opening'); body.classList.remove('closed');
   cats.forEach((c, i) => setTimeout(() => face(c, resting()), fast ? 0 : 420 + i * 220));
+  if (!calm) setTimeout(() => window.Seasons?.start(), fast ? 0 : 1300);
   setTimeout(() => body.classList.remove('opening'), 2800);
 }
 $('#open').addEventListener('click', () => open());
