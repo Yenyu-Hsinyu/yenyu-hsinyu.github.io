@@ -1,5 +1,5 @@
-@font-face{font-family:Iansui;src:url(fonts/iansui.woff2?v=12) format("woff2");font-display:swap}
-@font-face{font-family:Huninn;src:url(fonts/huninn.woff2?v=12) format("woff2");font-display:swap}
+@font-face{font-family:Iansui;src:url(fonts/iansui.woff2?v=13) format("woff2");font-display:swap}
+@font-face{font-family:Huninn;src:url(fonts/huninn.woff2?v=13) format("woff2");font-display:swap}
 :root{--wall:#f4f6f1;--ink:#14493c;--green:#1f7a63;--deep:#14493c;--orange:#ea8f35;--hand:Iansui,"Klee One","BiauKai","DFKai-SB",serif;
  --ar:.428571;--feet:15.714%;--cats:62.2%;--wl:14.44%;--wt:45.24%;--ww:71.12%;--wh:39.05%;--hx:67%;--hy:40.6%;--hw:37%;--tl:20%;--tt:9.524%;--tw:90%;--tp:86.3%;--bt:69.4%;--bw:13.8%;--cw:36%}
 *{box-sizing:border-box;min-width:0}
@@ -101,7 +101,7 @@ main h2{font-size:clamp(34px,9vw,52px)}
 .cd{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;max-width:420px;margin:14px auto 0}.cd .dd{grid-column:1/-1}
 .cd strong{font-weight:400;display:inline-block;margin-right:.12em;font-size:clamp(46px,14vw,64px);line-height:1.1;min-width:1.25em;text-align:right}.cd .dd strong{font-size:clamp(110px,34vw,170px);line-height:1;min-width:0}
 .count .big{font-size:64px}
-.peek{position:absolute;bottom:0;left:0;width:310px;height:212px;overflow:hidden}/* 原照左邊切到身體，所以貼著畫面左緣探頭 */.peek img{position:absolute;top:0;left:-8px;width:100%;transform-origin:0 100%;animation:peek 3.4s ease-in-out infinite alternate}@keyframes peek{from{transform:translate(-3%,6%)}to{transform:none}}
+.peek{position:absolute;bottom:0;left:0;width:310px;height:222px}/* 原照左邊切到身體，所以貼著畫面左緣探頭；位置固定，只有畫布裡的頭和呼吸在動 */.peek canvas{display:block;width:100%;height:100%}
 .rsvp .in{display:grid;gap:32px}
 form{display:grid;gap:20px}form label,legend{display:grid;gap:6px;font-size:16px;padding:0}
 input,textarea{font:17px/1.5 Huninn,"PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#fff;border:2px solid #9dbcb1;border-radius:4px;padding:11px 12px;width:100%;margin:0}
@@ -165,7 +165,7 @@ main :not(.live)>.art *,.art:not(.live *) *,:not(.live)>.fall i{animation-play-s
 
 /* 倒數：海上的船和跳起來的魚 */
 .count{color:#062c45}.count .fill{height:128%}.count .in{padding-top:clamp(70px,10vw,104px);padding-bottom:350px;text-align:center;font:24px/1.3 var(--hand);text-shadow:0 0 14px #dff4f2,0 0 5px #dff4f2}
-.sea{position:absolute;left:0;right:0;bottom:0;height:276px}.sea i{position:absolute;left:0;width:calc(100% + 900px);height:158px;animation:wave 15s linear infinite}.w1{top:20px;height:260px!important;background-color:#68b7ba;background:url(img/wave1.webp) 0 0/900px 158px repeat-x;-webkit-mask:url(img/wave1.webp) 0 0/900px 158px repeat-x,linear-gradient(#000 0 0) 0 100px/100% 100% no-repeat;mask:url(img/wave1.webp) 0 0/900px 158px repeat-x,linear-gradient(#000 0 0) 0 100px/100% 100% no-repeat}.w2{top:136px;background:url(img/wave2.webp) 0 0/900px 158px;animation-duration:9s!important;animation-direction:reverse!important}@keyframes wave{to{transform:translateX(-900px)}}
+.sea{position:absolute;left:0;right:0;bottom:0;height:276px}.sea i{position:absolute;left:0;width:calc(100% + 900px);height:158px;animation:wave 15s linear infinite}.w1{top:20px;height:260px!important;background:url(img/wave1.webp) 0 0/900px 158px repeat-x,linear-gradient(#68b7ba 0 0) 0 150px/100% 100% no-repeat}.w2{top:136px;background:url(img/wave2.webp) 0 0/900px 158px;animation-duration:9s!important;animation-direction:reverse!important}@keyframes wave{to{transform:translateX(-900px)}}
 .ferry{position:absolute;left:0;top:-38px;width:100%;animation:sail 34s linear -14s infinite}.ferry img{width:min(33vw,170px);animation:bob 2.4s ease-in-out infinite alternate;transform-origin:50% 90%}
 .fish{position:absolute;right:12%;top:112px;width:84px;offset-path:path("M0 60C-30 -90 -130 -100 -170 70");offset-rotate:auto;animation:leap 5.5s ease-in-out infinite}@keyframes leap{0%,30%{offset-distance:0%}62%,100%{offset-distance:100%}}
 .sea:not(.live .sea) *{animation-play-state:paused}
