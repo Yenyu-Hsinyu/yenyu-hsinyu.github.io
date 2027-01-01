@@ -14,6 +14,7 @@ window.Cat = (() => {
     summer: {src:'assets/cat/summer.webp', w:691, size:[1080,646], sill:.4432, dx:-6},     // 側躺
     autumn: {src:'assets/cat/autumn.webp', w:508, size:[1080,882], sill:.7685},            // 睡在紙箱裡
     winter: {src:'assets/cat/winter.webp', w:436, size:[980,896], sill:.8443},             // 農民揣打瞌睡
+    lookout:{src:'assets/cat/lookout.webp', w:344, size:[800,800], sill:.700, box:[310,222,222], dx:-25},  // 倒數區從左邊探頭
     side:   {src:'assets/cat/side.webp', w:700, size:[1080,591], sill:.3209},              // 側睡
   };
   let last = 0, raf = 0;
@@ -57,6 +58,10 @@ window.Cat = (() => {
       H('winter', [.10,.18], [.12,.15], [.17,.32], k * .28),
       H('winter', [.48,.58], [.44,.42], [.48,.9], look * .3, 0, 0, nod * nod * Math.sign(nod) * .022),
       H('winter', [.5,.42], [.62,.62], [.5,.97], 0, .017 * br)] },
+    lookout() { const k = pulse(t - flick, 2.5, .55); return [
+      H('lookout', [.215,.10], [.10,.12], [.25,.20], flicks % 2 ? k * .25 : 0), H('lookout', [.77,.07], [.10,.12], [.73,.18], flicks % 2 ? 0 : k * .25),
+      H('lookout', [.50,.34], [.46,.40], [.50,.66], Math.sin(t * .8) * .04),
+      H('lookout', [.50,.62], [.62,.44], [.50,1], 0, .014 * Math.sin(t * 1.6))] },
     side() { const br = Math.sin(t * 1.5), k = pulse(t - flick, 2.5, .55), pk = t - poke; return [
       H('side', [.98,.57], [.05,.07], [.95,.58], k * .4),
       H('side', [.72,.90], [.13,.20], [.72,.62], pk < 1.5 ? pulse(pk, 3, 1.5) * .22 : pulse(t % 6.5 - 3, 3, 1.1) * .08), // 睡夢中手抽動一下
@@ -80,16 +85,22 @@ if(p.x<0.||p.y<0.||p.x>1.||p.y>asp){o=vec4(0);return;}vec4 k=texture(T,vec2(p.x,
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.uniform2f(L.S, 1, 1); gl.uniform1f(L.al, 1); gl.uniform3f(L.tint, 1, 1, 1); gl.clearColor(0, 0, 0, 0);
     try { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, k.im) } catch { return }
     gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    k.cv.addEventListener('webglcontextlost', () => { k.gl = null; still(k) }); k.gl = gl;
+    k.cv.addEventListener('webglcontextlost', () => { if (k.gl !== gl) return; k.gl = null; still(k) }); k.gl = gl;
   }
   function size(k) { const d = Math.min(devicePixelRatio || 1, 2.5), w = Math.round(k.cv.offsetWidth * d), h = Math.round(k.cv.offsetHeight * d); if (k.cv.width !== w || k.cv.height !== h) { k.cv.width = w; k.cv.height = h } }
   function still(k) { // 不會動的版本
     let c = k.cv.getContext('2d'); if (!c) { const n = k.cv.cloneNode(); k.cv.replaceWith(n); k.cv = n; c = n.getContext('2d') }
     const p = P[k.id], [VW, , FEET] = p.box || BOX; k.cv.width = 0; size(k); const z = k.cv.width / VW, h = p.w * p.size[1] / p.size[0]; c.drawImage(k.im, (VW / 2 + (p.dx || 0) - p.w / 2) * z, (FEET - p.sill * p.w) * z, p.w * z, h * z);
   }
+  // 手機同時能開的 WebGL 畫布有限（約 8 個）：快滿時先收掉離畫面最遠的那隻，捲回去會再建立
+  function spare() {
+    const on = cats.filter(k => k.gl); if (on.length < 7) return;
+    const far = k => { const b = k.cv.getBoundingClientRect(); return Math.max(b.top - innerHeight, -b.bottom) }, k = on.sort((a, b) => far(b) - far(a))[0]; if (far(k) < 900) return;
+    const gl = k.gl, n = k.cv.cloneNode(); k.gl = k.im = null; k.ready = k.on = false; near.unobserve(k.cv); seen.unobserve(k.cv); k.cv.replaceWith(n); k.cv = n; gl.getExtension('WEBGL_lose_context')?.loseContext(); near.observe(n); seen.observe(n);
+  }
   function load(k) {
     if (k.im) return; const im = k.im = new Image(); im.src = P[k.id].src;
-    im.decode().then(() => { k.ready = true; start(k); if (k.gl) { draw(k, 0); wake() } else still(k) }).catch(() => {});
+    im.decode().then(() => { k.ready = true; spare(); start(k); if (k.gl) { draw(k, 0); wake() } else still(k) }).catch(() => {});
   }
   function draw(k, dt) {
     k.t += dt; k.look += (k.aim - k.look) * Math.min(1, dt * 7); if (k.t - k.flick > 4.2 + (k.flicks * 37 % 30) / 10) { k.flick = k.t; k.flicks++ }
@@ -107,7 +118,7 @@ if(p.x<0.||p.y<0.||p.x>1.||p.y>asp){o=vec4(0);return;}vec4 k=texture(T,vec2(p.x,
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame) }, find = id => cats.find(k => k.id === id);
   const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) load(cats.find(k => k.cv === e.target)) }), {rootMargin:'900px 300px'});
   const seen = new IntersectionObserver(es => { es.forEach(e => { const k = cats.find(k => k.cv === e.target); if (k) k.on = e.isIntersecting }); wake() });
-  cats.forEach(k => { near.observe(k.cv); seen.observe(k.cv); k.cv.closest('figure')?.addEventListener('click', () => { k.poke = k.flick = k.t; k.flicks++ }) });
+  cats.forEach(k => { near.observe(k.cv); seen.observe(k.cv); k.cv.closest('figure,.peek')?.addEventListener('click', () => { k.poke = k.flick = k.t; k.flicks++ }) });
   addEventListener('resize', () => cats.forEach(k => { if (k.ready && !k.gl) still(k) })); document.addEventListener('visibilitychange', wake);
   return {
     look(id, deg) { find(id).aim = deg * Math.PI / 180 }, ear(id) { const k = find(id); k.flick = k.t; k.flicks++ }, poke(id) { const k = find(id); k.poke = k.flick = k.t; k.flicks++ },

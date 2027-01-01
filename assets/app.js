@@ -54,7 +54,7 @@ function tick() {
     return;
   }
   const two = n => String(n).padStart(2, '0');
-  const put = (id, v) => { const e = $(id); if (e.textContent === String(v)) return; e.textContent = v; if (!calm) e.animate([{transform:'translateY(-.22em) rotate(-4deg)'},{transform:'none'}], {duration:380, easing:'cubic-bezier(.3,1.6,.5,1)'}) };
+  const put = (id, v) => { const e = $(id); if (e.textContent === String(v)) return; e.textContent = v }; // 只換數字，不加位移動畫：每秒重排圖層會讓手機畫面抖
   put('#cd-d', Math.floor(t / 86400)); put('#cd-h', two(Math.floor(t / 3600) % 24));
   put('#cd-m', two(Math.floor(t / 60) % 60)); put('#cd-s', two(t % 60));
   setTimeout(tick, 1000 - Date.now() % 1000);
