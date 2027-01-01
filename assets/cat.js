@@ -7,8 +7,8 @@ window.Cat = (() => {
   const BOX = [740, 680, 460];
   // src：去背照片；w：圖片寬（單位）；size：留邊後圖片像素；sill：坐的那條線離圖頂多少（以圖寬為 1）
   const P = {
-    spring: {src:'assets/cat/spring.webp', w:362, size:[882,1080], sill:.805, dx:122},      // Aslan 雙手掛在窗台
-    pamuk:  {src:'assets/cat/pamuk.webp', w:440, size:[1080,996], sill:.812, dx:-78},      // Pamuk 坐在旁邊
+    spring: {src:'assets/cat/spring.webp', w:362, size:[882,1080], sill:.805, dx:-142},      // Aslan 雙手掛在窗台
+    pamuk:  {src:'assets/cat/pamuk.webp', w:440, size:[1080,996], sill:.812, dx:110},      // Pamuk 坐在旁邊
     drape:  {src:'assets/cat/drape.webp', w:620, size:[1080,1075], sill:.446, box:[640,640,285]},   // Pamuk 趴著，尾巴垂下來
     pair:   {src:'assets/cat/pair.webp', w:680, size:[980,657], sill:.4883, box:[700,480,340]},  // 兩隻並肩的背影
     summer: {src:'assets/cat/summer.webp', w:691, size:[1080,646], sill:.4432, dx:-6},     // 側躺

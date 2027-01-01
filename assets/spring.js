@@ -48,7 +48,7 @@ window.Spring = (() => {
   const ACT = [
     // 春：蝴蝶飛來停在 Pamuk 耳朵上
     t => {
-      const c = t % 12, ex = -164, ey = -346; let x, y, sit = 0;
+      const c = t % 12, ex = 176, ey = -348; let x, y, sit = 0;
       if (c < 5) { const e = ease(c / 5); x = -half * .7 + (ex + half * .7) * e + Math.sin(c * 2.6) * 95 * (1 - e); y = -900 + (ey + 900) * e + Math.sin(c * 4.3) * 60 * (1 - e) }
       else if (c < 8) { x = ex; y = ey; sit = 1 }
       else { const e = (c - 8) / 4; x = ex + e * half * 1.5 + Math.sin(c * 3) * 60 * e; y = ey - e * 900 + Math.sin(c * 5) * 50 * e }
