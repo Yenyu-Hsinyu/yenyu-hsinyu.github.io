@@ -14,7 +14,7 @@ const paw = '<svg viewBox="0 0 40 36" fill="#fff" aria-hidden="true"><ellipse cx
 const names = {spring:['春','side'], summer:['夏','summer'], autumn:['秋','autumn'], winter:['冬','winter']};
 $('#sets').innerHTML = Object.entries(names).map(([k,[n,pose]]) => {
   const list = PHOTOS[k].length ? PHOTOS[k].map((f, i) => `<img src="assets/photos/${f}" alt="${n}，婚紗照第 ${i + 1} 張" loading="lazy">`) : PREVIEW ? Array(3).fill(`<div class="ph"><span>${paw}照片待放</span></div>`) : [];
-  return list.length ? `<section class="set ${k}" aria-label="${n}"><h3>${n}</h3><div class="strip" tabindex="0">${list.map((h, i) => `<figure>${h}${i ? '' : `<canvas data-pose="${pose}" aria-hidden="true"></canvas>`}</figure>`).join('')}</div></section>` : '';
+  return list.length ? `<section class="set ${k}" aria-label="${n}" data-fall="${{spring:'petal',summer:'spark',autumn:'leaf',winter:'snow'}[k]}"><div class="art edge"><div class="view"><img src="assets/img/${k}-l.webp" alt="" loading="lazy"></div><div class="woods"><img class="wood" data-src="assets/img/tree-${k}-p.webp" alt="">${k == 'winter' ? '<img class="wood lit" data-src="assets/img/light-l0-p.webp" alt=""><img class="wood lit b" data-src="assets/img/light-l1-p.webp" alt="">' : ''}</div></div><h3>${n}</h3><div class="strip" tabindex="0">${list.map((h, i) => `<figure>${h}${i ? '' : `<canvas data-pose="${pose}" aria-hidden="true"></canvas>`}</figure>`).join('')}</div></section>` : '';
 }).join('');
 const card = $('.card'); let now = -1;
 function draw() {
@@ -42,7 +42,7 @@ $$('.pet').forEach(b => { let timer; b.addEventListener('click', () => {
 }) });
 
 draw();
-if (/^#(photos|invite|venue|count|rsvp)$/.test(location.hash)) { open(true); requestAnimationFrame(() => $(location.hash).scrollIntoView({behavior:'instant'})) } else scrollTo(0, 0);
+if (/^#(photos|invite|venue|go|count|rsvp|seat)$/.test(location.hash)) { open(true); requestAnimationFrame(() => $(location.hash).scrollIntoView({behavior:'instant'})) } else scrollTo(0, 0);
 
 // 倒數到證婚開始（台灣時間）
 const goal = Date.parse('2027-03-20T11:00:00+08:00');
@@ -54,10 +54,9 @@ function tick() {
     return;
   }
   const two = n => String(n).padStart(2, '0');
-  $('#cd-d').textContent = Math.floor(t / 86400);
-  $('#cd-h').textContent = two(Math.floor(t / 3600) % 24);
-  $('#cd-m').textContent = two(Math.floor(t / 60) % 60);
-  $('#cd-s').textContent = two(t % 60);
+  const put = (id, v) => { const e = $(id); if (e.textContent === String(v)) return; e.textContent = v; if (!calm) e.animate([{transform:'translateY(-.22em) rotate(-4deg)'},{transform:'none'}], {duration:380, easing:'cubic-bezier(.3,1.6,.5,1)'}) };
+  put('#cd-d', Math.floor(t / 86400)); put('#cd-h', two(Math.floor(t / 3600) % 24));
+  put('#cd-m', two(Math.floor(t / 60) % 60)); put('#cd-s', two(t % 60));
   setTimeout(tick, 1000 - Date.now() % 1000);
 }
 tick();
@@ -85,7 +84,7 @@ form.addEventListener('submit', async e => {
   try {
     const r = await (await fetch(RSVP_URL, {method:'POST', body:data})).json();
     if (!r.ok) throw 0;
-    form.reset(); sync(); out.textContent = '謝謝您的填寫和祝福 ❤️ 我們 2027.3.20 婚禮見';
+    form.reset(); sync(); out.textContent = '謝謝您的填寫和祝福 ❤️ 我們 2027.3.20 婚禮見'; window.Scene?.burst(btn);
   } catch { out.textContent = '沒有送出成功，請檢查網路後再按一次。' } finally { btn.disabled = false }
 });
 }

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Yenyu &amp; Hsinyu 的喜帖</title>
-<meta name="claude:search" content="A digital wedding invitation in Traditional Chinese. A tap opens green window shutters onto a spring view of the Tamsui river, with the couple's cats Aslan and Pamuk on the sill, followed by four sets of wedding photos, the date, venue, countdown and an RSVP form.">
+<meta name="claude:search" content="A digital wedding invitation in Traditional Chinese. A tap opens green window shutters onto a spring view of the Tamsui river, with the couple's cats Aslan and Pamuk on the sill, followed by four sets of wedding photos in painted landscapes, the date, venue, an illustrated route map, countdown, an RSVP letter and a demo seat lookup.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="description" content="2027 年 3 月 20 日，淡水嘉廬。誠摯邀請您來見證我們的婚禮。">
 <meta name="theme-color" content="#f4f6f1">
-<link rel="preload" href="assets/fonts/iansui.woff2?v=11" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=11">
+<link rel="preload" href="assets/fonts/iansui.woff2?v=12" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css?v=12">
 </head>
 <body class="closed">
 
@@ -37,7 +37,7 @@
     <canvas id="fx" aria-hidden="true"></canvas>
 
     <nav class="year" aria-label="選單">
-      <a href="#photos">婚紗照</a><a href="#invite">婚禮資訊</a><a href="#rsvp">出席回覆</a>
+      <a href="#photos">婚紗照</a><a href="#invite">資訊</a><a href="#go">交通</a><a href="#rsvp">回覆</a><a href="#seat">座位</a>
     </nav>
     <p class="hint" aria-hidden="true">往下滑</p>
 
@@ -51,11 +51,14 @@
 
 <main id="main">
   <section class="photos" id="photos" aria-label="婚紗照">
+    <div class="art linen"></div>
     <div class="in top"><h2>婚紗照</h2><p>春夏秋冬，四種風格。</p></div>
     <div id="sets"></div>
   </section>
 
-  <section class="invite" id="invite">
+  <section class="invite" id="invite" data-fall="petal">
+    <div class="art air edge"><img class="drift d1" src="assets/img/cloud.webp" alt="" loading="lazy"><img class="drift d2" src="assets/img/cloud.webp" alt="" loading="lazy"></div>
+    <img class="sprig" src="assets/img/sprig.webp" alt="" loading="lazy" width="960" height="624">
     <div class="in">
       <div class="say">
         <h2>春分前一天，<br>在淡水等您</h2>
@@ -66,14 +69,15 @@
         <p>2027 年，星期六<br>農曆二月十三</p>
       </div>
       <ul class="times">
-        <li><time datetime="2027-03-20T11:00+08:00">11:00</time><span>證婚</span></li>
-        <li><time datetime="2027-03-20T12:00+08:00">12:00</time><span>午宴開始</span></li>
+        <li><img src="assets/img/rings.webp" alt="" loading="lazy" width="280" height="224"><time datetime="2027-03-20T11:00+08:00">11:00</time><span>證婚</span></li>
+        <li><img src="assets/img/feast.webp" alt="" loading="lazy" width="308" height="224"><time datetime="2027-03-20T12:00+08:00">12:00</time><span>午宴開始</span></li>
       </ul>
       <p class="btns"><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Yenyu%20%26%20Hsinyu%20%E7%9A%84%E5%A9%9A%E7%A6%AE&amp;dates=20270320T030000Z/20270320T060000Z&amp;details=11%3A00%20%E8%AD%89%E5%A9%9A%0A12%3A00%20%E5%8D%88%E5%AE%B4%E9%96%8B%E5%A7%8B&amp;location=%E6%B7%A1%E6%B0%B4%E5%98%89%E5%BB%AC%20251%E6%96%B0%E5%8C%97%E5%B8%82%E6%B7%A1%E6%B0%B4%E5%8D%80%E6%B2%B9%E8%BB%8A%E9%87%8C%E4%B8%AD%E6%AD%A3%E8%B7%AF382%E8%99%9F">加入 Google 日曆</a><a class="btn" id="ics" href="wedding.ics">加入 Apple 行事曆</a></p>
     </div>
   </section>
 
-  <section class="venue" id="venue">
+  <section class="venue" id="venue" data-fall="glow">
+    <div class="art ivy"></div><div class="ledge" aria-hidden="true"></div>
     <canvas data-pose="drape" role="img" aria-label="趴著的 Pamuk"></canvas>
     <div class="in">
       <h2>淡水嘉廬</h2>
@@ -81,14 +85,42 @@
     </div>
   </section>
 
+  <section class="go" id="go">
+    <div class="art linen edge"></div>
+    <div class="in">
+      <div class="map">
+        <div class="paper">
+          <img src="assets/img/map.webp" alt="手繪路線圖：從捷運淡水站沿著中正路往北，經過老街和紅毛城，到淡水嘉廬。左邊是淡水河。" loading="lazy" width="990" height="1595">
+          <svg viewBox="0 0 900 1450" aria-hidden="true"><path id="road" d="M655 1300C590 1190 640 1090 560 960S430 760 480 610S410 380 440 240"/><path id="ride" d="M655 1300C590 1190 640 1090 560 960S430 760 480 610S410 380 440 240"/><g id="paws"></g><circle id="stop" cx="449" cy="390" r="15"/></svg>
+          <b class="lb" style="left:68%;top:88.5%">捷運淡水站</b><b class="lb" style="left:46%;top:73%">淡水老街</b><b class="lb" style="left:61%;top:46%">紅毛城</b><b class="lb bus" style="left:58.5%;top:26.4%">獸醫研究所站</b><b class="lb river" style="left:5%;top:25%">淡水河</b><b class="lb river" style="left:3%;top:75.6%">觀音山</b><b class="lb here" style="left:49%;top:11.6%">淡水嘉廬</b>
+          <img class="ride" id="car" src="assets/img/bus.webp" alt="" loading="lazy" width="299" height="195">
+        </div>
+      </div>
+      <div class="how">
+        <h2>怎麼來</h2>
+        <div class="tabs" role="tablist" aria-label="交通方式">
+          <button type="button" role="tab" id="tb-bus" aria-controls="by" data-by="bus" aria-selected="true"><img src="assets/img/bus.webp" alt="" loading="lazy" width="299" height="195">公車</button>
+          <button type="button" role="tab" id="tb-taxi" aria-controls="by" data-by="taxi" aria-selected="false" tabindex="-1"><img src="assets/img/taxi.webp" alt="" loading="lazy" width="299" height="195">計程車</button>
+          <button type="button" role="tab" id="tb-car" aria-controls="by" data-by="car" aria-selected="false" tabindex="-1"><img src="assets/img/car.webp" alt="" loading="lazy" width="299" height="195">開車</button>
+        </div>
+        <div class="by" id="by" role="tabpanel" aria-labelledby="tb-bus"></div>
+        <p class="btns"><a class="btn solid" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=251%E6%96%B0%E5%8C%97%E5%B8%82%E6%B7%A1%E6%B0%B4%E5%8D%80%E6%B2%B9%E8%BB%8A%E9%87%8C%E4%B8%AD%E6%AD%A3%E8%B7%AF382%E8%99%9F">帶我導航過去</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="count" id="count">
+    <div class="art edge"><img class="fill" src="assets/img/summer-l.webp" alt="" loading="lazy"><img class="drift d1" src="assets/img/cloud.webp" alt="" loading="lazy"><img class="drift d2" src="assets/img/cloud.webp" alt="" loading="lazy"></div>
+    <div class="sea" aria-hidden="true"><i class="w1"></i><div class="ferry"><img src="assets/img/boat.webp" alt="" loading="lazy"></div><img class="fish" src="assets/img/fish.webp" alt="" loading="lazy"><i class="w2"></i></div>
     <div class="in"><p>距離那一天還有</p><p class="cd" id="cd" role="timer"><span class="dd"><strong id="cd-d">–</strong>天</span><span><strong id="cd-h">–</strong>時</span><span><strong id="cd-m">–</strong>分</span><span><strong id="cd-s">–</strong>秒</span></p></div>
     <div class="peek" aria-hidden="true"><img src="assets/cat/peek.webp" alt="" loading="lazy"></div>
   </section>
 
-  <section class="rsvp" id="rsvp">
-    <div class="in">
-      <div><h2>您會來嗎？</h2><p>如果當天已經有其他計畫，也歡迎直接填選無法出席，方便我們統計，萬分感謝。</p></div>
+  <section class="rsvp" id="rsvp" data-fall="petal">
+    <div class="art meadow edge"></div>
+    <div class="in letter">
+      <div class="stamp" aria-hidden="true"><div><img src="assets/cat/pamuk.webp" alt="" loading="lazy"></div><svg viewBox="0 0 200 110"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="56" cy="55" r="44"/><circle cx="56" cy="55" r="29"/><path d="M104 26q12-9 24 0t24 0 24 0 24 0M104 46q12-9 24 0t24 0 24 0 24 0M104 66q12-9 24 0t24 0 24 0 24 0M104 86q12-9 24 0t24 0 24 0 24 0"/></g><text x="56" y="52" text-anchor="middle">淡水</text><text x="56" y="70" text-anchor="middle">3.20</text></svg></div>
+      <div class="ask"><h2>您會來嗎？</h2><p>如果當天已經有其他計畫，也歡迎直接填選無法出席，方便我們統計，萬分感謝。</p></div>
       <form id="form">
         <label for="name">您的大名<input id="name" autocomplete="name" required></label>
         <label for="phone">您的聯絡電話<input id="phone" type="tel" autocomplete="tel" required></label>
@@ -128,17 +160,32 @@
     </div>
   </section>
 
-  <section class="soon">
+  <section class="seat" id="seat">
+    <div class="art drape edge"></div>
+    <svg class="bulbs" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
     <div class="in">
-      <img src="assets/cat/nap.webp" alt="捲成一團睡著的 Aslan" loading="lazy" width="720" height="539">
-      <div><h2>這些還在準備</h2><p>穿著建議、交通與停車和座位查詢，好了就會出現在這裡。</p></div>
+      <div class="tag"><h2>我坐哪裡？</h2>
+        <p class="demo">示範畫面，名單和桌位都是假的。</p>
+        <form id="find" autocomplete="off"><label for="who">輸入您的大名<input id="who" maxlength="20" enterkeyhint="search"></label><button class="btn solid" type="submit">找座位</button></form>
+        <p class="try">可以試試 <button type="button">王大明</button><button type="button">小明</button><button type="button">林美美</button></p>
+        <div id="seatout" aria-live="polite"></div>
+      </div>
     </div>
   </section>
 
-  <footer><canvas data-pose="pair" role="img" aria-label="Aslan 和 Pamuk 並肩看風景的背影"></canvas><p>三月二十日，淡水見</p><p class="n">Yenyu &amp; Hsinyu</p></footer>
+  <section class="soon">
+    <div class="art linen edge"></div>
+    <div class="in">
+      <img src="assets/cat/nap.webp" alt="捲成一團睡著的 Aslan" loading="lazy" width="720" height="539">
+      <div><h2>這些還在準備</h2><p>穿著建議和停車安排，好了就會出現在這裡。</p></div>
+    </div>
+  </section>
+
+  <footer data-fall="star"><div class="art edge"><div class="end"><picture><source media="(min-aspect-ratio:1/1)" srcset="assets/img/dusk-l.webp"><img src="assets/img/dusk-p.webp" alt="" loading="lazy"></picture><div class="sail"><img src="assets/img/boat-night.webp" alt="" loading="lazy"></div><canvas data-pose="pair" role="img" aria-label="Aslan 和 Pamuk 並肩看風景的背影"></canvas></div></div><p>三月二十日，淡水見</p><p class="n">Yenyu &amp; Hsinyu</p></footer>
 </main>
-<script src="assets/spring.js?v=11"></script>
-<script src="assets/app.js?v=11"></script>
-<script src="assets/cat.js?v=11"></script>
+<script src="assets/spring.js?v=12"></script>
+<script src="assets/app.js?v=12"></script>
+<script src="assets/below.js?v=12"></script>
+<script src="assets/cat.js?v=12"></script>
 </body>
 </html>
