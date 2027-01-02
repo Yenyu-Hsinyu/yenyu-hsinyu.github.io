@@ -13,6 +13,6 @@
 
 ## 照片質感的背景（正式網站使用中）
 
-- 網頁用的是 `assets/photo/` 的照片質感背景。`assets/img/` 的手繪版留著備用，檔名相同；地圖、車子和小圖示仍用 `assets/img/`。
+- 網頁用的是 `assets/photo/` 的照片質感背景。`assets/img/` 的手繪版留著備用，檔名相同；`sand`、`shore`、`foam`、`dune`、`paws`、`paper`（倒數到回覆的沙灘和信紙）只有照片質感版；地圖、車子和小圖示仍用 `assets/img/`。
 - 重畫：`python art/photo.py assets/photo '<名稱的正規式>'`（需要 numpy、opencv-python、pillow；樹、燈和船以 `assets/img/` 的圖為底）。
 - 退回手繪版：把 `index.html`、`assets/app.css`、`assets/app.js` 裡的 `photo/` 改回 `img/`，並拿掉 `app.css` 最後那行 `.hint`（`assets/photo/photo.css` 的內容）。`art/use_photo.py` 是反過來從手繪版換成照片質感版，不要重複執行。

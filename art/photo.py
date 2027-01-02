@@ -217,10 +217,42 @@ def floor():
         D[y:y + 1] *= .55; D[y + 1:y + 2] *= 1.10
         for x in range(0, n, 160): D[y:y + 40, (x + off) % n] *= .6
     save('floor', D * (1 + .07 * gr + .03 * fbm(n, n, 1, lo=20))[..., None], q=78)
+def sand():  # 乾沙：沙粒、風吹的淺波和小石子，可無縫重複
+    seed('sand'); n = 700; h = gb(fbm(n, n, 2.6, sx=1.5, sy=.55), 3) * 5 + fbm(n, n, 1.0, lo=40) * .55; gy, gx = np.gradient(h); gr = fbm(n, n, .5, lo=90); c = C(226,206,172) * (1 + np.clip(-(gx * .6 + gy) * .10, -.14, .12) + gr * .030 + fbm(n, n, 2.8) * .022)[..., None]
+    sp = sm(2.3, 3.0, fbm(n, n, .6, lo=70)); c = mix(c, c * C(150,120,92) * 1.25, sp * .8); sp = sm(2.5, 3.1, fbm(n, n, .6, lo=70)); c = mix(c, np.broadcast_to(C(255,248,232), c.shape), sp * .7)
+    c = np.ascontiguousarray(c.astype(f32))
+    for _ in range(16):
+        x, y, r = rs.uniform(14, n - 14), rs.uniform(14, n - 14), rs.uniform(1.6, 4.2); k = C(*[(168,150,128), (205,190,170), (122,108,98), (236,222,206)][rs.integers(4)]); a = rs.uniform(0, 180); q = np.zeros((n, n), f32); cv2.ellipse(q, ((x + 1.5, y + 2), (r * 2.4, r * 1.9), a), 1, -1); c *= (1 - .4 * gb(q, 1.5))[..., None]; q[:] = 0; cv2.ellipse(q, ((x, y), (r * 2.2, r * 1.6), a), 1, -1); q2 = np.roll(gb(q, 1.2), (-1, -1), (0, 1)); c = mix(c, k * (.8 + .35 * q2[..., None]), gb(q, .6))
+    save('sand', c, q=72)
+def shoreline():  # 海水打上沙灘：淺水、浪花、濕沙；上緣和下緣都淡出，左右可接
+    seed('shore'); W, H = 1400, 420; Y, X = np.mgrid[0:H, 0:W].astype(f32); t = X / W * 2 * np.pi; n1 = fbm(H, W, 2.2, sx=1.2, sy=.8)
+    e = 236 + np.sin(t * 2 + .8) * 20 + np.sin(t * 5 + 2) * 9 + np.sin(t * 9) * 4 + n1 * 5; d = Y - e  # d<0 是水
+    cau = np.abs(fbm(H, W, 2.0, sx=1.1, sy=1.9, lo=5)); cau = np.exp(-cau / .16); t_ = np.clip((Y - 20) / 200, 0, 1); wat = grad([C(34,92,108), C(74,146,152), C(140,186,178), C(190,206,186)], np.clip((Y - 20) / (e - 20), 0, 1)).astype(f32); wat = wat * (1 + .05 * fbm(H, W, 1.8, sx=1.9, sy=.6))[..., None] + (gb(cau, .9) * .20 * sm(40, 170, Y))[..., None]
+    lace = np.abs(fbm(H, W, 2.1, lo=7)); lace = np.exp(-lace / .20); bub = sm(.1, 1.5, fbm(H, W, 1.1, lo=28))
+    def front(dd, w, amt): return np.clip(np.exp(-np.clip(-dd, 0, None) / 5) * 1.1 + np.exp(-np.clip(-dd, 0, None) / w) * (lace * .95 + bub * .35), 0, 1) * (dd < 0) * amt
+    e2 = 150 + np.sin(t * 3 + 4) * 13 + np.sin(t * 4 + 1) * 8 + n1 * 6; fo = np.maximum(front(d, 40, 1), front(Y - e2, 26, .8)); fo = gb(fo.astype(f32), 1.1)
+    wet = np.exp(-(np.clip(d, 0, None) / 62) ** 2); sky = np.exp(-np.clip(d, 0, None) / 24) * .22; ws = C(158,132,100) * (1 + .03 * fbm(H, W, .5, lo=90))[..., None]; ws = mix(ws, np.broadcast_to(C(196,216,222), ws.shape), sky)
+    water = sm(2.2, -2.2, d); c = mix(ws, mix(wat, np.broadcast_to(C(252,253,250), wat.shape), fo), water); sh = np.exp(-np.clip(d, 0, None) / 4) * (d >= 0) * .22; c *= (1 - sh)[..., None]; al = water * sm(8, 96, Y + n1 * 8) + (1 - water) * wet * .78
+    save('shore', c, al, 70)
+def foam():  # 會前後移動的薄浪
+    seed('foam'); W, H = 1400, 130; Y, X = np.mgrid[0:H, 0:W].astype(f32); t = X / W * 2 * np.pi; e = 92 + np.sin(t * 2 + .5) * 15 + np.sin(t * 6 + 1) * 6 + fbm(H, W, 2.0, sx=1.2) * 3; d = e - Y; l = np.exp(-np.abs(fbm(H, W, 2.1, lo=3)) / .17); a = (np.exp(-np.clip(d, 0, None) / 3.5) * .9 + np.exp(-np.clip(d, 0, None) / 24) * l * .8 + .16 * np.exp(-np.clip(d, 0, None) / 34)) * sm(-1, 1.5, d) * sm(0, 26, Y)
+    save('foam', np.ones((H, W, 3), f32) * C(252,254,252), gb(a.astype(f32), .7), 82)
+def paper():  # 棉漿信紙
+    seed('paper'); n = 560; h = fbm(n, n, 1.5, lo=12); gy, gx = np.gradient(gb(h, 1.1)); fi = sm(2.1, 3.0, np.abs(fbm(n, n, 1.2, sx=.5, sy=1.6, lo=20))); save('paper', C(251,247,236) * (1 + np.clip(-(gx + gy) * .055, -.05, .04) + fbm(n, n, 2.6) * .006 - fi * .03)[..., None], q=72)
+def dune():  # 貓咪前面的小沙堆
+    seed('dune'); W, H = 900, 250; Y, X = np.mgrid[0:H, 0:W].astype(f32); x = X / W; e = 56 + 150 * sm(.56, 1.0, x) + 16 * np.sin(x * 9 + .4) * (1 - x) + fbm(H, W, 2.3)[0] * 2.5; d = Y - e; t = np.clip(d / (H - e), 0, 1)
+    h = fbm(H, W, 1.0, lo=30); gy, gx = np.gradient(h); c = C(226,206,172) * (1 + np.clip(-(gx * .6 + gy) * .06, -.12, .12) + fbm(H, W, .5, lo=90) * .03 + fbm(H, W, 2.6, sx=1.4, sy=.6) * .025)[..., None]; c *= (1.10 - .22 * sm(0, .45, t) + .12 * sm(.5, 1, t))[..., None]
+    save('dune', c, sm(-1.3, 1.3, d + fbm(H, W, .8, lo=60) * .8) * sm(1.0, .62, t) * sm(1.0, .90, x), 80)
+def paws():  # 沙上的貓腳印
+    seed('paws'); W, H = 560, 260; m = np.zeros((H, W), f32)
+    for i in range(6):
+        x, y = 46 + i * 92, 176 - i * 20 + (26 if i % 2 else -10); a = np.radians(76 + rs.uniform(-8, 8)); R = lambda u, v: (x + u * np.cos(a) - v * np.sin(a), y + u * np.sin(a) + v * np.cos(a)); cv2.ellipse(m, (R(0, 4), (22, 17), np.degrees(a)), 1, -1)
+        for u, v in ((-13, -9), (-5, -17), (6, -17), (14, -8)): cv2.ellipse(m, (R(u, v), (8, 11), np.degrees(a)), 1, -1)
+    m = gb(m, 1.9); gy, gx = np.gradient(gb(m, 1.2)); l = (gx * .5 + gy) * 3.2; save('paws', np.where((l > 0)[..., None], C(92,64,38), C(255,244,222)), np.clip(np.where(l > 0, l * 1.0, -l * .8) + m * .20 * (l > -.05), 0, .7), 84)
 def boats():
     for nm in ('boat', 'boat-night'): c, a = rgba(nm); H, W = a.shape; y = c.mean(-1, keepdims=True); c = (y + (c - y) * .75) * np.linspace(1.04, .74, H)[:, None, None]; r = 1.3; pm = gb(c * a[..., None], r); a = gb(a, r); save(nm, pm / np.maximum(a, .01)[..., None], a, 84)
 JOBS = {**{f'{n}-{k}': (lambda n=n, k=k: scene(n, k)) for n in S for k in DIM}, **{f'tree-{n}-{k}': (lambda n=n, k=k: tree(n, k)) for n in ('spring', 'summer', 'autumn', 'winter') for k in ('p', 'l') if k == 'p' or n == 'spring'}, **{f'light-{l}-p': (lambda l=l: light(l, 'p')) for l in ('l0', 'l1')},
- 'wall-p': lambda: wall('p'), 'wall-l': lambda: wall('l'), 'shutter': shutter, 'air': sky_air, 'cloud': cloud, 'ivy': ivy, 'ledge': ledge, 'sprig': sprig, 'linen': linen, 'meadow': meadow, 'drape': drape, 'floor': floor, 'boat': boats,
+ 'wall-p': lambda: wall('p'), 'wall-l': lambda: wall('l'), 'shutter': shutter, 'air': sky_air, 'cloud': cloud, 'ivy': ivy, 'ledge': ledge, 'sprig': sprig, 'linen': linen, 'meadow': meadow, 'drape': drape, 'floor': floor, 'sand': sand, 'shore': shoreline, 'foam': foam, 'paper': paper, 'paws': paws, 'dune': dune, 'boat': boats,
  'wave1': lambda: waves(1, C(128,180,182), C(70,134,142), C(242,248,246)), 'wave2': lambda: waves(2, C(58,122,134), C(24,76,92), C(226,240,240))}
 if __name__ == '__main__':
     OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True); pat = re.compile(sys.argv[2] if len(sys.argv) > 2 else '.')

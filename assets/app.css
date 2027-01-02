@@ -1,5 +1,5 @@
-@font-face{font-family:Iansui;src:url(fonts/iansui.woff2?v=15) format("woff2");font-display:swap}
-@font-face{font-family:Huninn;src:url(fonts/huninn.woff2?v=15) format("woff2");font-display:swap}
+@font-face{font-family:Iansui;src:url(fonts/iansui.woff2?v=16) format("woff2");font-display:swap}
+@font-face{font-family:Huninn;src:url(fonts/huninn.woff2?v=16) format("woff2");font-display:swap}
 :root{--wall:#f4f6f1;--ink:#14493c;--green:#1f7a63;--deep:#14493c;--orange:#ea8f35;--hand:Iansui,"Klee One","BiauKai","DFKai-SB",serif;
  --ar:.428571;--feet:15.714%;--cats:62.2%;--wl:14.44%;--wt:45.24%;--ww:71.12%;--wh:39.05%;--hx:67%;--hy:40.6%;--hw:37%;--tl:20%;--tt:9.524%;--tw:90%;--tp:86.3%;--bt:69.4%;--bw:13.8%;--cw:36%}
 *{box-sizing:border-box;min-width:0}
@@ -118,7 +118,7 @@ form label,legend{line-height:1.6}
 main{overflow-x:clip}main>section,.set,footer{position:relative;isolation:isolate}
 .art{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
 .art.edge{top:-34px;-webkit-mask:url(img/edge.webp) 50% 0/900px 52px repeat-x,linear-gradient(#000 0 0) 0 51px/100% 100% no-repeat;mask:url(img/edge.webp) 50% 0/900px 52px repeat-x,linear-gradient(#000 0 0) 0 51px/100% 100% no-repeat}
-.linen{background:#e9efe4 url(photo/linen.webp) 50% 0/460px}.air{background:#d3ece4 url(photo/air.webp) 50% 0/100% 100%}.ivy{background:#114a3c url(photo/ivy.webp) 50% 0/560px}.meadow{background:#9cc98f url(photo/meadow.webp) 50% 0/560px}.drape{background:#d9714f url(photo/drape.webp) 50% 0/1000px 100%}
+.linen{background:#e9efe4 url(photo/linen.webp) 50% 0/460px}.air{background:#d3ece4 url(photo/air.webp) 50% 0/100% 100%}.ivy{background:#114a3c url(photo/ivy.webp) 50% 0/560px}.drape{background:#d9714f url(photo/drape.webp) 50% 0/1000px 100%}
 .fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 main :not(.live)>.art *,.art:not(.live *) *,:not(.live)>.fall i{animation-play-state:paused}
 .fall{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
@@ -164,15 +164,21 @@ main :not(.live)>.art *,.art:not(.live *) *,:not(.live)>.fall i{animation-play-s
 .by{background:#fff;padding:22px 18px;margin-top:-22px}.by ol{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:14px}.by li{counter-increment:n;display:grid;grid-template-columns:38px 1fr;gap:12px}.by li::before{content:counter(n);font:22px/38px var(--hand);height:38px;text-align:center;border-radius:50%;background:var(--green);color:#fff}.by li b{font-weight:400;font-size:20px}.by p{margin-top:14px;font-size:16px}.go .btns{margin-top:22px}
 
 /* 倒數：海上的船和跳起來的魚 */
-.count{color:#062c45}.count .fill{height:128%}.count .in{padding-top:clamp(70px,10vw,104px);padding-bottom:350px;text-align:center;font:24px/1.3 var(--hand);text-shadow:0 0 14px #dff4f2,0 0 5px #dff4f2}
-.sea{position:absolute;left:0;right:0;bottom:0;height:276px}.sea i{position:absolute;left:0;width:calc(100% + 900px);height:158px;animation:wave 15s linear infinite}.w1{top:20px;height:260px!important;background:url(photo/wave1.webp) 0 0/900px 158px repeat-x,linear-gradient(#68b7ba 0 0) 0 150px/100% 100% no-repeat}.w2{top:136px;background:url(photo/wave2.webp) 0 0/900px 158px;animation-duration:9s!important;animation-direction:reverse!important}@keyframes wave{to{transform:translateX(-900px)}}
+.count{color:#062c45}.count .fill{height:128%}.count .in{padding-top:clamp(70px,10vw,104px);padding-bottom:300px;text-align:center;font:24px/1.3 var(--hand);text-shadow:0 0 14px #dff4f2,0 0 5px #dff4f2}
+.sea{position:absolute;left:0;right:0;bottom:0;height:232px}.sea i{position:absolute;left:0;width:calc(100% + 900px);height:158px;animation:wave 15s linear infinite}.w1{top:20px;height:260px!important;background:url(photo/wave1.webp) 0 0/900px 158px repeat-x,linear-gradient(#68b7ba 0 0) 0 150px/100% 100% no-repeat}.w2{top:112px;background:url(photo/wave2.webp) 0 0/900px 158px;animation-duration:9s!important;animation-direction:reverse!important}@keyframes wave{to{transform:translateX(-900px)}}
 .ferry{position:absolute;left:0;top:-38px;width:100%;animation:sail 34s linear -14s infinite}.ferry img{width:min(33vw,170px);animation:bob 2.4s ease-in-out infinite alternate;transform-origin:50% 90%}
 .fish{position:absolute;right:12%;top:112px;width:84px;offset-path:path("M0 60C-30 -90 -130 -100 -170 70");offset-rotate:auto;animation:leap 5.5s ease-in-out infinite}@keyframes leap{0%,30%{offset-distance:0%}62%,100%{offset-distance:100%}}
 .sea:not(.live .sea) *{animation-play-state:paused}
 
-/* 回覆：一封信 */
-.rsvp{padding:clamp(70px,10vw,110px) 14px clamp(80px,11vw,120px)}.letter.in{background:#fffdf6;padding:clamp(40px,7vw,72px) clamp(20px,5vw,60px);box-shadow:0 16px 34px #20503a4d;border:12px solid;border-image:repeating-linear-gradient(135deg,#d8573f 0 14px,#fffdf6 14px 26px,#1f7a63 26px 40px,#fffdf6 40px 52px) 12;position:relative}
-.stamp{position:absolute;right:14px;top:14px;width:104px;color:#14493cb8}.stamp div{background:#f2a65a;height:122px;overflow:hidden;border:7px solid #fff;outline:2px dashed #c9b894;outline-offset:-2px;box-shadow:0 2px 6px #0003;position:relative;transform:rotate(4deg)}.stamp img{position:absolute;width:155%;left:-27%;top:14px}.stamp svg{position:absolute;width:172px;left:-104px;top:58px;transform:rotate(-9deg)}.stamp text{font:17px var(--hand);fill:currentColor}
+/* 回覆：海水打上沙灘，信放在沙上 */
+.sand{background:#e0cba6 url(photo/sand.webp) 50% 0/460px}
+.rsvp{padding:276px 14px clamp(80px,11vw,120px)}
+.tide{position:absolute;left:0;right:0;top:-112px;height:270px;overflow:hidden;pointer-events:none}.tide i{position:absolute;left:0;right:0}.shore{top:0;height:270px;background:url(photo/shore.webp) 50% 0/900px 270px repeat-x}
+.foam{top:88px;height:84px;background:url(photo/foam.webp) 62% 0/900px 84px repeat-x;animation:lap 7s ease-in-out infinite}@keyframes lap{0%,100%{transform:translateY(-16px);opacity:.25}45%{transform:translateY(14px);opacity:1}75%{opacity:.5}}.rsvp:not(.live) .foam{animation-play-state:paused}
+.rsvp .peek{bottom:auto;top:32px}.dune{position:absolute;left:0;top:196px;width:470px;max-width:none;height:130px;pointer-events:none}.paws{position:absolute;left:min(62vw,300px);top:112px;width:190px;height:auto;pointer-events:none}
+.letter.in{background:#fbf7ec url(photo/paper.webp) 50% 0/420px;padding:clamp(40px,7vw,72px) clamp(24px,5vw,64px);box-shadow:0 1px 0 #fff inset,0 2px 3px #6b4d2a59,0 18px 30px #6b4d2a52;position:relative}
+.letter input:not([type=radio]),.letter textarea,.letter .opt span{background:#fffefa;border:1.5px solid #b9ab90}.letter input:focus,.letter textarea:focus{border-color:var(--green)}.letter .opt input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.stamp{position:absolute;right:14px;top:14px;width:104px;color:#14493cb8}.stamp div{background:#a9c6c6 url(photo/spring-l.webp) 30% 62%/auto 260%;height:122px;overflow:hidden;border:7px solid #fff;outline:2px dashed #c9b894;outline-offset:-2px;box-shadow:0 2px 6px #0003;position:relative;transform:rotate(4deg)}.stamp img{position:absolute;width:155%;left:-27%;top:14px}.stamp svg{position:absolute;width:172px;left:-104px;top:58px;transform:rotate(-9deg)}.stamp text{font:17px var(--hand);fill:currentColor}
 .ask{padding-top:118px}.ask h2{line-height:1.2}
 
 /* 座位查詢 */
@@ -186,7 +192,7 @@ main :not(.live)>.art *,.art:not(.live *) *,:not(.live)>.fall i{animation-play-s
 .plan{position:relative;aspect-ratio:100/118;background:#e6c08b url(photo/floor.webp) 0 0/300px;margin-top:18px;border:8px solid #fff;box-shadow:0 3px 10px #5a1f1440;overflow:hidden;font-family:var(--hand)}
 .plan>*{position:absolute;transform:translate(-50%,-50%)}.plan .t{width:19%;aspect-ratio:1;background:url(img/round.webp) 50%/100%;display:grid;place-items:center;font-size:clamp(18px,5vw,25px);line-height:1}.plan .t.main{width:25%;font-size:20px}.plan .t.me{animation:me .8s ease-in-out infinite alternate;filter:drop-shadow(0 0 9px #ff7a1a) drop-shadow(0 0 3px #ff7a1a)}@keyframes me{from{scale:1}to{scale:1.14}}
 .plan .st{left:50%;top:5%;width:66%;height:10%;background:#c9553f url(photo/drape.webp) 0 0/300px 100%;color:#fff;display:grid;place-items:center;font-size:20px;text-shadow:0 1px 4px #5a1508}.plan .en{left:50%;top:96.5%;font-size:18px;background:#fff;padding:2px 12px;line-height:1.5}
-.plan svg{width:4.4%;fill:#8a4a1a;animation:pop .25s both}.guide{width:15%;aspect-ratio:1;border-radius:50%;border:3px solid #fff;background:#a9cf9b url(cat/pamuk.webp?v=15) 50% 8%/190%;box-shadow:0 3px 7px #0005;z-index:3}
+.plan svg{width:4.4%;fill:#8a4a1a;animation:pop .25s both}.guide{width:15%;aspect-ratio:1;border-radius:50%;border:3px solid #fff;background:#a9cf9b url(cat/pamuk.webp?v=16) 50% 8%/190%;box-shadow:0 3px 7px #0005;z-index:3}
 .conf{position:fixed;z-index:20;pointer-events:none;left:0;top:0;border-radius:90% 8% 90% 40%}
 
 /* 結尾：黃昏的淡水河 */
@@ -214,3 +220,4 @@ footer canvas{position:absolute;left:50%;bottom:6.6%;width:min(88vw,430px);aspec
 .opt i{white-space:nowrap}
 
 .hint{color:#fff;text-shadow:0 1px 6px #1a2a22cc,0 0 2px #1a2a22aa}
+@media(min-width:760px) and (max-width:999px){.stamp{width:140px}.stamp div{height:165px}.stamp svg{width:150px;left:76px;top:118px}}
