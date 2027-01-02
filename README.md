@@ -11,8 +11,8 @@
 - 貓的光線和色調：`art/cats.py` 依每個場景調過，讓照片跟手繪背景合在一起，長相不變。沒調過的去背檔在 `art/cats/`。
 - 改網頁文字後要重跑 `art/fonts.sh`，不然新字會用系統字型。字型為 Iansui 與 Huninn（SIL OFL 1.1）。
 
-## 照片質感的背景（試看，還沒用在正式網站）
+## 照片質感的背景（正式網站使用中）
 
-- `assets/photo/` 是照片質感版的背景，檔名和 `assets/img/` 的手繪版一樣；`index.html`、`app.css`、`app.js` 目前仍指向手繪版。
+- 網頁用的是 `assets/photo/` 的照片質感背景。`assets/img/` 的手繪版留著備用，檔名相同；地圖、車子和小圖示仍用 `assets/img/`。
 - 重畫：`python art/photo.py assets/photo '<名稱的正規式>'`（需要 numpy、opencv-python、pillow；樹、燈和船以 `assets/img/` 的圖為底）。
-- 換上：`python3 art/use_photo.py .`，會改上面三個檔的圖片路徑並加上 `assets/photo/photo.css`。退回：還原那三個檔。
+- 退回手繪版：把 `index.html`、`assets/app.css`、`assets/app.js` 裡的 `photo/` 改回 `img/`，並拿掉 `app.css` 最後那行 `.hint`（`assets/photo/photo.css` 的內容）。`art/use_photo.py` 是反過來從手繪版換成照片質感版，不要重複執行。

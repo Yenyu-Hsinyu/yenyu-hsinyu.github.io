@@ -7,15 +7,15 @@ window.Cat = (() => {
   const BOX = [740, 680, 460];
   // src：去背照片；w：圖片寬（單位）；size：留邊後圖片像素；sill：坐的那條線離圖頂多少（以圖寬為 1）
   const P = {
-    spring: {src:'assets/cat/spring.webp?v=14', w:362, size:[882,1080], sill:.805, dx:-142},      // Aslan 雙手掛在窗台
-    pamuk:  {src:'assets/cat/pamuk.webp?v=14', w:440, size:[1080,996], sill:.812, dx:110},      // Pamuk 坐在旁邊
-    drape:  {src:'assets/cat/drape.webp?v=14', w:620, size:[1080,1075], sill:.446, box:[640,640,285]},   // Pamuk 趴著，尾巴垂下來
-    pair:   {src:'assets/cat/pair.webp?v=14', w:680, size:[980,657], sill:.4883, box:[700,480,340]},  // 兩隻並肩的背影
-    summer: {src:'assets/cat/summer.webp?v=14', w:691, size:[1080,646], sill:.4432, dx:-6},     // 側躺
-    autumn: {src:'assets/cat/autumn.webp?v=14', w:508, size:[1080,882], sill:.7685},            // 睡在紙箱裡
-    winter: {src:'assets/cat/winter.webp?v=14', w:436, size:[980,896], sill:.8443},             // 農民揣打瞌睡
-    lookout:{src:'assets/cat/lookout.webp?v=14', w:344, size:[800,800], sill:.700, box:[310,222,222], dx:-25},  // 倒數區從左邊探頭
-    side:   {src:'assets/cat/side.webp?v=14', w:700, size:[1080,591], sill:.3209},              // 側睡
+    spring: {src:'assets/cat/spring.webp?v=15', w:362, size:[882,1080], sill:.805, dx:-142},      // Aslan 雙手掛在窗台
+    pamuk:  {src:'assets/cat/pamuk.webp?v=15', w:440, size:[1080,996], sill:.812, dx:110},      // Pamuk 坐在旁邊
+    drape:  {src:'assets/cat/drape.webp?v=15', w:620, size:[1080,1075], sill:.446, box:[640,640,285]},   // Pamuk 趴著，尾巴垂下來
+    pair:   {src:'assets/cat/pair.webp?v=15', w:680, size:[980,657], sill:.4883, box:[700,480,340]},  // 兩隻並肩的背影
+    summer: {src:'assets/cat/summer.webp?v=15', w:691, size:[1080,646], sill:.4432, dx:-6},     // 側躺
+    autumn: {src:'assets/cat/autumn.webp?v=15', w:508, size:[1080,882], sill:.7685},            // 睡在紙箱裡
+    winter: {src:'assets/cat/winter.webp?v=15', w:436, size:[980,896], sill:.8443},             // 農民揣打瞌睡
+    lookout:{src:'assets/cat/lookout.webp?v=15', w:344, size:[800,800], sill:.700, box:[310,222,222], dx:-25},  // 倒數區從左邊探頭
+    side:   {src:'assets/cat/side.webp?v=15', w:700, size:[1080,591], sill:.3209},              // 側睡
   };
   let last = 0, raf = 0;
   let t = 0, look = 0, poke = -9, flick = -9, flicks = 0; // 正在畫的那一隻
